@@ -34,8 +34,32 @@
   pointer-events: none;
 }
 
-.hero-about-reveal .about-section {
+.about-sticky {
   position: sticky;
   top: 0;
+}
+
+.hero-about-reveal .about-section {
   min-height: 100lvh;
+}
+
+/* iOS Safari can extend a wide sticky box's color under its toolbar.
+   Keep the pin narrow while its visible content spans the whole track. */
+@supports (-webkit-touch-callout: none) {
+  @media (hover: none) {
+    .about-reveal-track, .contact-scroll-track {
+      container-type: inline-size;
+    }
+
+    .about-sticky, .contact-ending {
+      width: 1px;
+    }
+
+    .about-sticky > .about-section,
+    .contact-ending > #contact,
+    .contact-ending > .site-footer {
+      box-sizing: border-box;
+      width: 100cqw;
+    }
+  }
 }

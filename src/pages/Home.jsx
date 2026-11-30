@@ -31,7 +31,9 @@ export default function Home() {
         <div className="about-reveal-track">
           {/* The anchor marks where About starts scrolling after the reveal. */}
           <div id="about" className="about-scroll-anchor" aria-hidden="true" />
-          <About />
+          <div className="about-sticky">
+            <About />
+          </div>
         </div>
       </div>
       <Experience />
