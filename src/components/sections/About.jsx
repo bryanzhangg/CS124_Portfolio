@@ -159,7 +159,7 @@ const CSS = `
 
   @media (max-width: 768px) {
     .about-section {
-      padding: 3rem 1.5rem 2.5rem;
+      padding: calc(var(--nav-height) + 1.5rem) 1.5rem 2.5rem;
       height: auto;
       min-height: 100dvh;
       align-items: flex-start;

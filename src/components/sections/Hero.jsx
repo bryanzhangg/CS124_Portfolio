@@ -13,6 +13,13 @@ const BOARD_DATA = [
   { value: "EE + CS @ UIUC", rowDelay: 600, rowOffset: 2, scrambleDelay: 600 },
 ];
 
+const COMPACT_BOARD_DATA = [
+  { ...BOARD_DATA[0], value: "BRYAN", rowOffset: 0 },
+  { ...BOARD_DATA[0], value: "ZHANG", rowOffset: 1 },
+  { ...BOARD_DATA[1], value: "EE + CS", rowOffset: 3 },
+  { ...BOARD_DATA[1], value: "@ UIUC", rowOffset: 4 },
+];
+
 function randomChar() {
   return CHAR_POOL[Math.floor(Math.random() * CHAR_POOL.length)];
 }
@@ -218,8 +225,11 @@ const CSS = `
 
   @media (max-width: 768px) {
     .flap-probe {
-      width: clamp(26px, 5.5vw, 88px);
-      height: clamp(36px, 7.5vw, 120px);
+      width: 11vw;
+      height: clamp(52px, 15vw, 100px);
+    }
+    .flap-top-half, .flap-bot-half, .flap-panel {
+      font-size: clamp(1.5rem, 8vw, 3.5rem);
     }
     .board-footer {
       font-size: 0.7rem;
@@ -259,10 +269,9 @@ export default function Hero() {
       const gs = window.getComputedStyle(grid);
       const availW = grid.clientWidth - parseFloat(gs.paddingLeft) - parseFloat(gs.paddingRight);
       const availH = grid.clientHeight - parseFloat(gs.paddingTop) - parseFloat(gs.paddingBottom);
-      setDims({
-        cols: Math.floor((availW + TILE_GAP) / (probe.offsetWidth + TILE_GAP)),
-        rows: Math.floor((availH + ROW_GAP) / (probe.offsetHeight + ROW_GAP)),
-      });
+      const cols = Math.max(6, Math.floor((availW + TILE_GAP) / (probe.offsetWidth + TILE_GAP)));
+      const rows = Math.floor((availH + ROW_GAP) / (probe.offsetHeight + ROW_GAP));
+      setDims({ cols, rows: Math.max(cols < BOARD_DATA[1].value.length ? 5 : 3, rows) });
     }
     const t = setTimeout(measure, 0);
     const ro = new ResizeObserver(measure);
@@ -282,17 +291,20 @@ export default function Hero() {
 
   const { cols, rows } = dims;
 
-  const blockSize = BOARD_DATA[BOARD_DATA.length - 1].rowOffset + 1;
+  const compact = cols < BOARD_DATA[1].value.length;
+  const boardData = compact ? COMPACT_BOARD_DATA : BOARD_DATA;
+  const firstCol = compact ? Math.floor((cols - 6) / 2) : 0;
+  const blockSize = boardData[boardData.length - 1].rowOffset + 1;
   const startRow = Math.max(0, Math.floor((rows - blockSize) / 2));
 
   const textRowMap = {};
-  BOARD_DATA.forEach((data) => { textRowMap[startRow + data.rowOffset] = data; });
+  boardData.forEach((data) => { textRowMap[startRow + data.rowOffset] = data; });
 
   return (
     <section id="hero" ref={sectionRef}>
       <style>{CSS}</style>
       <div className="board-frame">
-        <HeroSlideshow introDuration={Math.max(...BOARD_DATA.map(row => row.rowDelay + (row.value.length - 1) * CHAR_STAGGER + SPIN_COUNT * CYCLE_INTERVAL + CYCLE_INTERVAL)) + 100}>
+        <HeroSlideshow introDuration={Math.max(...boardData.map(row => row.rowDelay + (row.value.length - 1) * CHAR_STAGGER + SPIN_COUNT * CYCLE_INTERVAL + CYCLE_INTERVAL)) + 100}>
         <div
           className="board-grid"
           ref={gridRef}
@@ -304,9 +316,9 @@ export default function Hero() {
           <span className="flap-tile flap-probe" ref={probeRef} />
           {cols > 0 && rows > 0 && Array.from({ length: rows * cols }, (_, idx) => {
             const rowIdx = Math.floor(idx / cols);
-            const colIdx = idx % cols;
+            const colIdx = idx % cols - firstCol;
             const textData = textRowMap[rowIdx];
-            if (!textData || colIdx >= textData.value.length) return <BlankTile key={idx} />;
+            if (!textData || colIdx < 0 || colIdx >= textData.value.length) return <BlankTile key={idx} />;
             const char = textData.value[colIdx];
             if (char === " ") return <BlankTile key={idx} />;
             return (

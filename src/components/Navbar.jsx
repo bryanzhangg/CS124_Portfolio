@@ -24,7 +24,7 @@ const CSS = `
     font-family: var(--font-title);
     font-weight: 500;
     font-size: clamp(0.75rem, 1.6vw, 1rem);
-    height: 56px;
+    height: var(--nav-height);
     letter-spacing: 0.04em;
     color: #d4cfc6;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
