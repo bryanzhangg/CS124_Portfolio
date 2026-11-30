@@ -34,32 +34,18 @@
   pointer-events: none;
 }
 
-.about-sticky {
+.hero-about-reveal .about-section {
   position: sticky;
   top: 0;
-}
-
-.hero-about-reveal .about-section {
   min-height: 100lvh;
 }
 
-/* iOS Safari can extend a wide sticky box's color under its toolbar.
-   Keep the pin narrow while its visible content spans the whole track. */
+/* WebKit treats filtered backdrops as having multiple colors when it
+   samples sticky content for the toolbar. Keep the filter visually neutral. */
 @supports (-webkit-touch-callout: none) {
   @media (hover: none) {
-    .about-reveal-track, .contact-scroll-track {
-      container-type: inline-size;
-    }
-
-    .about-sticky, .contact-ending {
-      width: 1px;
-    }
-
-    .about-sticky > .about-section,
-    .contact-ending > #contact,
-    .contact-ending > .site-footer {
-      box-sizing: border-box;
-      width: 100cqw;
+    .about-section, .contact-ending {
+      backdrop-filter: brightness(1);
     }
   }
 }
