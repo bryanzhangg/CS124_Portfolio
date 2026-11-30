@@ -151,10 +151,9 @@ const CSS = `
   .nav-mobile-menu {
     display: none;
     position: fixed;
-    top: 56px;
+    top: var(--nav-height);
     left: 0; right: 0;
-    background: linear-gradient(180deg, #141414 0%, #0e0e0e 100%);
-    border-bottom: 0;
+    border-top: 1px solid #333;
     padding: 1.2rem 1rem 1.4rem;
     z-index: 99;
     opacity: 0;
@@ -200,6 +199,9 @@ const CSS = `
 
   /* ── Mobile overrides ──────────────────────────── */
   @media (max-width: 768px) {
+    .site-nav, .nav-mobile-menu {
+      background: #111;
+    }
     .site-nav {
       padding: 0 0.6rem 0 1rem;
     }

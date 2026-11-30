@@ -293,7 +293,6 @@ export default function Hero() {
 
   const compact = cols < BOARD_DATA[1].value.length;
   const boardData = compact ? COMPACT_BOARD_DATA : BOARD_DATA;
-  const firstCol = compact ? Math.floor((cols - 6) / 2) : 0;
   const blockSize = boardData[boardData.length - 1].rowOffset + 1;
   const startRow = Math.max(0, Math.floor((rows - blockSize) / 2));
 
@@ -316,9 +315,9 @@ export default function Hero() {
           <span className="flap-tile flap-probe" ref={probeRef} />
           {cols > 0 && rows > 0 && Array.from({ length: rows * cols }, (_, idx) => {
             const rowIdx = Math.floor(idx / cols);
-            const colIdx = idx % cols - firstCol;
+            const colIdx = idx % cols;
             const textData = textRowMap[rowIdx];
-            if (!textData || colIdx < 0 || colIdx >= textData.value.length) return <BlankTile key={idx} />;
+            if (!textData || colIdx >= textData.value.length) return <BlankTile key={idx} />;
             const char = textData.value[colIdx];
             if (char === " ") return <BlankTile key={idx} />;
             return (
