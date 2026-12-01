@@ -72,7 +72,7 @@ const CSS = `
     flex-direction: column;
     text-decoration: none;
     background: transparent;
-    padding: 8px;
+    padding: 4px;
     box-sizing: border-box;
     overflow: visible;
   }
@@ -94,6 +94,7 @@ const CSS = `
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: filter 0.25s ease;
   }
 
   .project-card-title-box {
@@ -140,10 +141,22 @@ const CSS = `
   .pc-br-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
   .project-card:is(:hover, :focus-visible) > .pc-br { border-color: #e2dfd8; }
-  .project-card:is(:hover, :focus-visible) > .pc-br-tl { transform: translate(8px, 8px); }
-  .project-card:is(:hover, :focus-visible) > .pc-br-tr { transform: translate(-8px, 8px); }
-  .project-card:is(:hover, :focus-visible) > .pc-br-bl { transform: translate(8px, -8px); }
-  .project-card:is(:hover, :focus-visible) > .pc-br-br { transform: translate(-8px, -8px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-tl { transform: translate(4px, 4px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-tr { transform: translate(-4px, 4px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-bl { transform: translate(4px, -4px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-br { transform: translate(-4px, -4px); }
+  .project-card:is(:hover, :focus-visible) .project-card-image img { filter: brightness(1.08); }
+
+  .project-card-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.025);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .project-card:is(:hover, :focus-visible) .project-card-image::after { opacity: 1; }
 
   .project-card-arrow {
     position: absolute;
@@ -166,7 +179,7 @@ const CSS = `
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-card .pc-br, .project-card-arrow { transition: none; }
+    .project-card .pc-br, .project-card-arrow, .project-card-image img, .project-card-image::after { transition: none; }
   }
 
   /* ── Image placeholder ────────────────────────── */
