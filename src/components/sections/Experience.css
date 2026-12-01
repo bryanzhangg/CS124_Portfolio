@@ -4,7 +4,7 @@
   --timeline-color: #aaa59b;
   --experience-cut: clamp(32px, 6vw, 88px);
   --experience-exit-cut: var(--experience-cut);
-  --timeline-logo-size: 56px;
+  --timeline-logo-size: 52px;
   height: auto;
   overflow: visible;
   padding: 3rem 9rem 3rem;
