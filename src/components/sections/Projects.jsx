@@ -101,7 +101,7 @@ const CSS = `
     position: absolute;
     bottom: 0.75rem;
     left: 0.75rem;
-    max-width: calc(100% - 4rem);
+    max-width: calc(100% - 1.5rem);
     box-sizing: border-box;
     padding: 0.65rem 0.85rem;
   }
@@ -158,28 +158,8 @@ const CSS = `
   }
   .project-card:is(:hover, :focus-visible) .project-card-image::after { opacity: 1; }
 
-  .project-card-arrow {
-    position: absolute;
-    right: 1rem;
-    bottom: 1.4rem;
-    width: clamp(1rem, 1.35vw, 1.25rem);
-    height: clamp(1rem, 1.35vw, 1.25rem);
-    color: #e2dfd8;
-    filter: drop-shadow(0 2px 4px #000);
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-
-  .project-card:is(:hover, :focus-visible) .project-card-arrow { opacity: 1; transform: translateY(0); }
-
-  @media (hover: none) {
-    .project-card-arrow { opacity: 1; transform: none; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .project-card .pc-br, .project-card-arrow, .project-card-image img, .project-card-image::after { transition: none; }
+    .project-card .pc-br, .project-card-image img, .project-card-image::after { transition: none; }
   }
 
   /* ── Image placeholder ────────────────────────── */

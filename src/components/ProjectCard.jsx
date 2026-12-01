@@ -31,9 +31,6 @@ export default function ProjectCard({ project }) {
           <span className="pc-br pc-br-br" aria-hidden="true" />
           <h3 className="project-card-title">{title}</h3>
         </div>
-        <svg className="project-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <path d="M5 19 19 5M6 5h13v13" />
-        </svg>
       </div>
     </Link>
   );
