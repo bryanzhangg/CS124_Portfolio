@@ -45,7 +45,7 @@ const CSS = `
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    padding: clamp(1.5rem, 7dvh, 4rem) var(--contact-gutter) clamp(1rem, 4dvh, 2.5rem);
+    padding: 3rem var(--contact-gutter) clamp(1rem, 4dvh, 2.5rem);
   }
 
   .contact-car {
@@ -188,6 +188,7 @@ const CSS = `
   .contact-tile:focus-visible { outline: 2px solid #514d46; outline-offset: 4px; }
 
   @media (max-width: 768px) {
+    .contact-content { padding-top: 2.5rem; }
     #contact {
       --contact-gutter: 1.5rem;
     }

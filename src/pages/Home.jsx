@@ -8,8 +8,10 @@ import Skills from "../components/sections/Skills";
 import Projects from "../components/sections/Projects";
 import Contact from "../components/sections/Contact";
 import SectionProgress from "../components/SectionProgress";
+import useSectionNotches from "../components/useSectionNotches";
 
 export default function Home() {
+  useSectionNotches();
   const { hash, key } = useLocation();
 
   useLayoutEffect(() => {
