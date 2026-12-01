@@ -241,7 +241,7 @@ export default function Projects() {
         <div className="projects-inner">
 
           {/* TODO: update label text if desired */}
-          <p className="projects-label">Projects</p>
+          <p className="projects-label">WHAT I'VE BUILT</p>
           <hr className="projects-divider" />
 
           <div className="projects-grid" id="projects-grid">
