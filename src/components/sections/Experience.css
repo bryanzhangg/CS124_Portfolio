@@ -1,7 +1,7 @@
 .experience-section {
   --timeline-date-width: 12rem;
   --timeline-gap: 2.75rem;
-  --timeline-color: #8b857b;
+  --timeline-color: #aaa59b;
   --experience-cut: clamp(32px, 6vw, 88px);
   --experience-exit-cut: var(--experience-cut);
   --timeline-logo-size: 48px;
@@ -46,18 +46,12 @@
 
 .experience-header {
   position: relative;
-  padding-bottom: calc(1rem + 1px);
+  padding-bottom: 0;
   margin-bottom: 2.5rem;
 }
 
-.experience-header::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--section-divider-light);
+.experience-divider {
+  margin: 1rem 0 0;
 }
 
 .experience-header h2 {

@@ -42,6 +42,7 @@ export default function Experience() {
       <div className="experience-header">
 
         <h2 id="experience-title">Experience</h2>
+        <hr className="experience-divider" />
       </div>
 
       <ol className="experience-timeline" id="experience-timeline">

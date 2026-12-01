@@ -1,9 +1,21 @@
 :root {
   --nav-height: 56px;
   --font-title: 'Orbitron', 'Inter', sans-serif;
-  /* 15% more separation from the corresponding section background. */
-  --section-divider-dark: #1f1f1f;
+  /* Dark dividers have received two successive 15% contrast increases. */
+  --section-divider-dark: #232323;
   --section-divider-light: #24242437;
+}
+
+.experience-divider,
+.contact-divider {
+  display: block;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  height: 1px;
+  padding: 0;
+  border: none;
+  background: var(--section-divider-light);
+  width: 100%;
 }
 
 body {
