@@ -66,7 +66,7 @@ export default function Experience() {
     <section id="experience" className="experience-section" aria-labelledby="experience-title" ref={sectionRef}>
       <div className="experience-header">
 
-        <h2 id="experience-title">WHERE I'VE WORKED</h2>
+        <h2 id="experience-title">WHERE I'VE WORKED.</h2>
         <hr className="experience-divider" />
       </div>
 
