@@ -1,6 +1,9 @@
 :root {
   --nav-height: 56px;
   --font-title: 'Orbitron', 'Inter', sans-serif;
+  /* 15% more separation from the corresponding section background. */
+  --section-divider-dark: #1f1f1f;
+  --section-divider-light: #24242437;
 }
 
 body {

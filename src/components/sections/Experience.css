@@ -57,7 +57,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: #24242430;
+  background: var(--section-divider-light);
 }
 
 .experience-header h2 {

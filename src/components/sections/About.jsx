@@ -60,7 +60,7 @@ const CSS = `
 
   .about-divider {
     height: 1px;
-    background: #1c1c1c;
+    background: var(--section-divider-dark);
     border: none;
     /* Account for the text column's 1.4rem flex gap above the divider. */
     margin: -0.4rem 0 0.3rem;

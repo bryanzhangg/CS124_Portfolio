@@ -53,7 +53,7 @@ const CSS = `
 
   .skills-divider {
     height: 1px;
-    background: #1c1c1c;
+    background: var(--section-divider-dark);
     border: none;
     margin: 1rem 0 1.2rem;
   }

@@ -91,18 +91,7 @@ const CSS = `
     inset: 0;
     z-index: -1;
     background: #e2dfd8;
-    pointer-events: none;
-  }
-
-  #contact::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: var(--contact-cut);
-    height: var(--contact-cut);
-    background: #050505;
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    clip-path: polygon(0 0, calc(100% - var(--contact-cut)) 0, 100% var(--contact-cut), 100% 100%, 0 100%);
     pointer-events: none;
   }
 
@@ -118,7 +107,7 @@ const CSS = `
 
   .contact-divider {
     height: 1px;
-    background: #24242430;
+    background: var(--section-divider-light);
     border: none;
     margin: 1rem 0 1.2rem;
     width: 100%;
