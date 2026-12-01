@@ -28,7 +28,7 @@ const CSS = `
   .projects-label {
     line-height: 1.1;
     flex-shrink: 0;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-size: clamp(2.5rem, 5.2vw, 4.7rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0;
@@ -241,7 +241,7 @@ export default function Projects() {
         <div className="projects-inner">
 
           {/* TODO: update label text if desired */}
-          <p className="projects-label">WHAT I'VE BUILT.</p>
+          <p className="projects-label">PROJECTS</p>
           <hr className="projects-divider" />
 
           <div className="projects-grid" id="projects-grid">

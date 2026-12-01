@@ -4,7 +4,7 @@
   --timeline-color: #aaa59b;
   --experience-cut: clamp(32px, 6vw, 88px);
   --experience-exit-cut: var(--experience-cut);
-  --timeline-logo-size: 52px;
+  --timeline-logo-size: 54px;
   height: auto;
   overflow: visible;
   padding: 3rem 9rem 3rem;
@@ -55,7 +55,7 @@
 }
 
 .experience-header h2 {
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: clamp(2.5rem, 5.2vw, 4.7rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #191919;
@@ -81,7 +81,7 @@
   content: "";
   position: absolute;
   left: calc(var(--timeline-date-width) + var(--timeline-gap));
-  top: 1.75rem;
+  top: var(--timeline-start, 1.75rem);
   bottom: 1.75rem;
   width: 1px;
   background: var(--timeline-color);
@@ -277,13 +277,14 @@
 @media (max-width: 1100px) {
   .experience-expand, .experience-expand-entry::before { left: 32px; }
   .experience-timeline { width: 100%; }
-  .experience-timeline::before { left: 32px; top: 32px; bottom: 0; }
+  .experience-timeline::before { left: 32px; top: var(--timeline-start, 32px); bottom: 0; }
   .experience-entry { grid-template-columns: minmax(0, 1fr); padding-left: 5.5rem; padding-bottom: 2rem; }
   .experience-node { left: 32px; }
   .experience-date { min-width: 0; height: auto; margin-top: 0; justify-content: flex-start; flex-direction: row; flex-wrap: wrap; gap: 0.75rem; padding-top: 0; margin-bottom: 0.8rem; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 768px) {
+  .experience-timeline::before { top: 0; }
   .experience-expand-entry { position: relative; height: calc(var(--timeline-logo-size) + 24px); margin-top: 1.5rem; }
   .experience-section { padding: 2.5rem 1.5rem; }
   .experience-header { margin-bottom: 2rem; }

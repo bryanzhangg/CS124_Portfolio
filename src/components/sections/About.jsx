@@ -32,7 +32,7 @@ const CSS = `
   }
 
   .about-heading {
-    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-size: clamp(2.7rem, 5.2vw, 5.2rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     color: #f0ece4;

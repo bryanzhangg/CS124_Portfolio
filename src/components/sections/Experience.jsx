@@ -17,13 +17,18 @@ export default function Experience() {
       headings.forEach(heading => {
         if (!heading.offsetHeight) return;
         const entry = heading.closest(".experience-entry");
-        const size = Math.max(52, heading.offsetHeight - 20);
+        const size = Math.max(54, heading.offsetHeight - 14);
         entry.style.setProperty("--entry-logo-size", `${size}px`);
         entry.style.setProperty("--entry-logo-top", `${heading.getBoundingClientRect().top - entry.getBoundingClientRect().top + (heading.offsetHeight - size) / 2}px`);
       });
+      const firstEntry = section.querySelector(".experience-entry");
+      if (firstEntry) {
+        const logoTop = parseFloat(firstEntry.style.getPropertyValue("--entry-logo-top")) || 0;
+        section.style.setProperty("--timeline-start", `${logoTop}px`);
+      }
       const visibleHeadings = Array.from(headings).filter(heading => heading.offsetHeight && !heading.closest('[inert]'));
       const last = visibleHeadings.at(-1);
-      section.style.setProperty("--timeline-control-size", `${Math.max(52, (last?.offsetHeight || 64) - 20)}px`);
+      section.style.setProperty("--timeline-control-size", `${Math.max(54, (last?.offsetHeight || 64) - 14)}px`);
     }
     const observer = new ResizeObserver(alignLogos);
     headings.forEach(heading => observer.observe(heading));
@@ -66,7 +71,7 @@ export default function Experience() {
     <section id="experience" className="experience-section" aria-labelledby="experience-title" ref={sectionRef}>
       <div className="experience-header">
 
-        <h2 id="experience-title">MY EXPERIENCE.</h2>
+        <h2 id="experience-title">EXPERIENCE</h2>
         <hr className="experience-divider" />
       </div>
 

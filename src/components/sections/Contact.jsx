@@ -98,7 +98,7 @@ const CSS = `
   /* ── Header (matches Projects / Skills) ───────── */
   .contact-label {
     line-height: 1.1;
-    font-size: clamp(2.6rem, 5.5vw, 5rem);
+    font-size: clamp(2.7rem, 5.7vw, 5.2rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0;
@@ -406,7 +406,7 @@ export default function Contact() {
         <div className="contact-ending" ref={endingRef}>
           <section id="contact" ref={sectionRef} aria-labelledby="contact-title">
             <div className="contact-content" ref={contentRef}>
-              <h2 id="contact-title" className="contact-label">Let's Get in Touch.</h2>
+              <h2 id="contact-title" className="contact-label">Let's Get in Touch</h2>
               <hr className="contact-divider" />
               <div className="contact-tiles-wrapper">
                 <div className="contact-tiles">
