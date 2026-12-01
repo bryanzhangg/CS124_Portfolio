@@ -72,15 +72,12 @@ const CSS = `
     flex-direction: column;
     text-decoration: none;
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.1);
-    overflow: hidden;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: visible;
   }
 
-  .project-card:hover {
-    border-color: #444;
-    box-shadow: 0 0 0 1px #383838, 0 0 40px rgba(255,255,255,0.11);
-  }
+  .project-card:focus-visible { outline: 2px solid #e0d8cc; outline-offset: 4px; }
 
   .project-card-image {
     flex: 0 0 auto;
@@ -103,7 +100,7 @@ const CSS = `
     position: absolute;
     bottom: 0.75rem;
     left: 0.75rem;
-    max-width: calc(100% - 1.5rem);
+    max-width: calc(100% - 4rem);
     box-sizing: border-box;
     padding: 0.65rem 0.85rem;
   }
@@ -135,14 +132,42 @@ const CSS = `
     border-color: #484848;
     z-index: 2;
     pointer-events: none;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
   .pc-br-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
   .pc-br-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
   .pc-br-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
   .pc-br-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
-  .project-card:hover .pc-br { border-color: #707070; }
+  .project-card:is(:hover, :focus-visible) > .pc-br { border-color: #e2dfd8; }
+  .project-card:is(:hover, :focus-visible) > .pc-br-tl { transform: translate(8px, 8px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-tr { transform: translate(-8px, 8px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-bl { transform: translate(8px, -8px); }
+  .project-card:is(:hover, :focus-visible) > .pc-br-br { transform: translate(-8px, -8px); }
+
+  .project-card-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.4rem;
+    width: clamp(1rem, 1.35vw, 1.25rem);
+    height: clamp(1rem, 1.35vw, 1.25rem);
+    color: #e2dfd8;
+    filter: drop-shadow(0 2px 4px #000);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .project-card:is(:hover, :focus-visible) .project-card-arrow { opacity: 1; transform: translateY(0); }
+
+  @media (hover: none) {
+    .project-card-arrow { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card .pc-br, .project-card-arrow { transition: none; }
+  }
 
   /* ── Image placeholder ────────────────────────── */
   .project-card-placeholder {
