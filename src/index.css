@@ -15,6 +15,7 @@
   padding: 0;
   border: none;
   background: var(--section-divider-light);
+  transform: translateY(var(--divider-pixel-offset, 0px));
   width: 100%;
 }
 

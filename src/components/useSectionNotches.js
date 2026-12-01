@@ -16,8 +16,18 @@ export default function useSectionNotches() {
     }));
 
     let disposed = false;
+    const horizontalDividers = Array.from(document.querySelectorAll(".experience-divider, .contact-divider"));
     function measure() {
       if (disposed) return;
+      // Fractional heading heights can put an otherwise identical 1px rule
+      // between device pixels, spreading its color across two faint rows.
+      const ratio = window.devicePixelRatio || 1;
+      horizontalDividers.forEach(divider => {
+        const previousOffset = parseFloat(divider.style.getPropertyValue("--divider-pixel-offset")) || 0;
+        const top = divider.getBoundingClientRect().top - previousOffset;
+        const offset = Math.round(top * ratio) / ratio - top;
+        divider.style.setProperty("--divider-pixel-offset", `${offset}px`);
+      });
       transitions.forEach(({ owner, section, divider, variable }) => {
         if (!owner || !section || !divider) return;
         const depth = divider.getBoundingClientRect().bottom - section.getBoundingClientRect().top;
@@ -38,6 +48,7 @@ export default function useSectionNotches() {
       observer.disconnect();
       window.removeEventListener("resize", measure);
       transitions.forEach(({ owner, variable }) => owner?.style.removeProperty(variable));
+      horizontalDividers.forEach(divider => divider.style.removeProperty("--divider-pixel-offset"));
     };
   }, []);
 }
