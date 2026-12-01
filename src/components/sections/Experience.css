@@ -4,7 +4,7 @@
   --timeline-color: #aaa59b;
   --experience-cut: clamp(32px, 6vw, 88px);
   --experience-exit-cut: var(--experience-cut);
-  --timeline-logo-size: 64px;
+  --timeline-logo-size: 56px;
   height: auto;
   overflow: visible;
   padding: 3rem 9rem 3rem;
@@ -55,7 +55,7 @@
 }
 
 .experience-header h2 {
-  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #191919;
@@ -229,7 +229,7 @@
 }
 
 .experience-role-heading {
-  min-height: var(--timeline-logo-size);
+  min-height: 64px;
   display: flex;
   flex-direction: column;
   justify-content: center;

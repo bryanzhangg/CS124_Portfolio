@@ -17,13 +17,13 @@ export default function Experience() {
       headings.forEach(heading => {
         if (!heading.offsetHeight) return;
         const entry = heading.closest(".experience-entry");
-        const size = Math.max(64, heading.offsetHeight);
+        const size = Math.max(56, heading.offsetHeight - 8);
         entry.style.setProperty("--entry-logo-size", `${size}px`);
-        entry.style.setProperty("--entry-logo-top", `${heading.getBoundingClientRect().top - entry.getBoundingClientRect().top}px`);
+        entry.style.setProperty("--entry-logo-top", `${heading.getBoundingClientRect().top - entry.getBoundingClientRect().top + (heading.offsetHeight - size) / 2}px`);
       });
       const visibleHeadings = Array.from(headings).filter(heading => heading.offsetHeight && !heading.closest('[inert]'));
       const last = visibleHeadings.at(-1);
-      section.style.setProperty("--timeline-control-size", `${Math.max(64, last?.offsetHeight || 64)}px`);
+      section.style.setProperty("--timeline-control-size", `${Math.max(56, (last?.offsetHeight || 64) - 8)}px`);
     }
     const observer = new ResizeObserver(alignLogos);
     headings.forEach(heading => observer.observe(heading));
