@@ -1,10 +1,10 @@
 .experience-section {
   --timeline-date-width: 12rem;
-  --timeline-gap: 2.75rem;
+  --timeline-gap: 3.5rem;
   --timeline-color: #aaa59b;
   --experience-cut: clamp(32px, 6vw, 88px);
   --experience-exit-cut: var(--experience-cut);
-  --timeline-logo-size: 48px;
+  --timeline-logo-size: 64px;
   height: auto;
   overflow: visible;
   padding: 3rem 9rem 3rem;
@@ -109,7 +109,7 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: var(--timeline-logo-size);
+  height: var(--timeline-control-size, var(--timeline-logo-size));
   pointer-events: none;
 }
 
@@ -118,8 +118,8 @@
   left: calc(var(--timeline-date-width) + var(--timeline-gap));
   top: 0;
   transform: translateX(-50%);
-  width: var(--timeline-logo-size);
-  height: var(--timeline-logo-size);
+  width: var(--timeline-control-size, var(--timeline-logo-size));
+  height: var(--timeline-control-size, var(--timeline-logo-size));
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -154,7 +154,10 @@
 .experience-expand:focus-visible { outline: 2px solid #514d46; outline-offset: 4px; }
 
 .experience-date {
-  padding-top: 1rem;
+  padding-top: 0;
+  margin-top: var(--entry-logo-top, 1.5rem);
+  height: var(--entry-logo-size, var(--timeline-logo-size));
+  justify-content: center;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -169,9 +172,9 @@
 .experience-node {
   position: absolute;
   left: calc(var(--timeline-date-width) + var(--timeline-gap));
-  top: 1rem;
-  width: var(--timeline-logo-size);
-  height: var(--timeline-logo-size);
+  top: var(--entry-logo-top, 1.5rem);
+  width: var(--entry-logo-size, var(--timeline-logo-size));
+  height: var(--entry-logo-size, var(--timeline-logo-size));
   transform: translateX(-50%);
   background: #eeece6;
   border: 1px solid var(--timeline-color);
@@ -225,6 +228,15 @@
   color: #514d46;
 }
 
+.experience-role-heading {
+  min-height: var(--timeline-logo-size);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
 .experience-card h3 {
   font-family: var(--font-title);
   text-transform: uppercase;
@@ -232,7 +244,7 @@
   font-size: clamp(1.15rem, 1.8vw, 1.5rem);
   line-height: 1.3;
   letter-spacing: -0.02em;
-  margin: 0.6rem 0 0.85rem;
+  margin: 0;
 }
 
 .experience-description, .experience-highlights {
@@ -268,12 +280,12 @@
 }
 
 @media (max-width: 1100px) {
-  .experience-expand, .experience-expand-entry::before { left: 24px; }
+  .experience-expand, .experience-expand-entry::before { left: 32px; }
   .experience-timeline { width: 100%; }
-  .experience-timeline::before { left: 24px; top: 24px; bottom: 0; }
-  .experience-entry { grid-template-columns: minmax(0, 1fr); padding-left: 4.25rem; padding-bottom: 2rem; }
-  .experience-node { left: 24px; top: 0; }
-  .experience-date { min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 0.75rem; padding-top: 0; margin-bottom: 0.8rem; overflow-wrap: anywhere; }
+  .experience-timeline::before { left: 32px; top: 32px; bottom: 0; }
+  .experience-entry { grid-template-columns: minmax(0, 1fr); padding-left: 5.5rem; padding-bottom: 2rem; }
+  .experience-node { left: 32px; }
+  .experience-date { min-width: 0; height: auto; margin-top: 0; justify-content: flex-start; flex-direction: row; flex-wrap: wrap; gap: 0.75rem; padding-top: 0; margin-bottom: 0.8rem; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 768px) {
@@ -281,7 +293,8 @@
   .experience-section { padding: 2.5rem 1.5rem; }
   .experience-header { margin-bottom: 2rem; }
   .experience-entry { padding-left: 0; }
-  .experience-date { min-height: var(--timeline-logo-size); margin-left: 4.25rem; align-items: center; margin-bottom: 1rem; }
+  .experience-node { top: 0; width: var(--timeline-logo-size); height: var(--timeline-logo-size); }
+  .experience-date { min-height: var(--timeline-logo-size); margin-left: 5.5rem; align-items: center; margin-bottom: 1rem; }
   .experience-card { padding: 1.25rem; }
 }
 

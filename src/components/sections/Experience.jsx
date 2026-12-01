@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import experience from "../../data/experience";
 import ExpandableContent from "../ExpandableContent";
 import "./Experience.css";
@@ -8,6 +8,29 @@ const pastExperience = experience.filter(entry => entry.status === "past");
 
 export default function Experience() {
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const headings = section.querySelectorAll(".experience-role-heading");
+    function alignLogos() {
+      headings.forEach(heading => {
+        if (!heading.offsetHeight) return;
+        const entry = heading.closest(".experience-entry");
+        const size = Math.max(64, heading.offsetHeight);
+        entry.style.setProperty("--entry-logo-size", `${size}px`);
+        entry.style.setProperty("--entry-logo-top", `${heading.getBoundingClientRect().top - entry.getBoundingClientRect().top}px`);
+      });
+      const visibleHeadings = Array.from(headings).filter(heading => heading.offsetHeight && !heading.closest('[inert]'));
+      const last = visibleHeadings.at(-1);
+      section.style.setProperty("--timeline-control-size", `${Math.max(64, last?.offsetHeight || 64)}px`);
+    }
+    const observer = new ResizeObserver(alignLogos);
+    headings.forEach(heading => observer.observe(heading));
+    observer.observe(section);
+    alignLogos();
+    return () => observer.disconnect();
+  }, [expanded]);
   const renderEntry = ({ id, period, role, organization, logo, description, highlights = [], tags = [] }, index) => (
     <li key={id} className="experience-entry">
       <div className="experience-date">
@@ -20,8 +43,10 @@ export default function Experience() {
       <article className="experience-card">
         <span className="experience-corner experience-corner-tr" aria-hidden="true" />
         <span className="experience-corner experience-corner-bl" aria-hidden="true" />
-        <span className="experience-organization">{organization}</span>
-        <h3>{role}</h3>
+        <div className="experience-role-heading">
+          <span className="experience-organization">{organization}</span>
+          <h3>{role}</h3>
+        </div>
         {description && <p className="experience-description">{description}</p>}
         {highlights.length > 0 && (
           <ul className="experience-highlights">
@@ -38,7 +63,7 @@ export default function Experience() {
   );
 
   return (
-    <section id="experience" className="experience-section" aria-labelledby="experience-title">
+    <section id="experience" className="experience-section" aria-labelledby="experience-title" ref={sectionRef}>
       <div className="experience-header">
 
         <h2 id="experience-title">Experience</h2>
