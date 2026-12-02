@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 
-// Each corner reaches the receiving section's divider. Using one measured
-// length for both axes preserves the 45-degree angle even with wrapped titles.
+// Blend the original responsive corner size with the receiving divider's
+// depth. One length for both axes preserves the 45-degree angle.
 export default function useSectionNotches() {
   useLayoutEffect(() => {
     const transitions = [
@@ -31,7 +31,9 @@ export default function useSectionNotches() {
       transitions.forEach(({ owner, section, divider, variable }) => {
         if (!owner || !section || !divider) return;
         const depth = divider.getBoundingClientRect().bottom - section.getBoundingClientRect().top;
-        owner.style.setProperty(variable, `${Math.max(0, depth)}px`);
+        const originalSize = Math.min(88, Math.max(32, window.innerWidth * 0.06));
+        const size = (originalSize + Math.max(0, depth)) / 2;
+        owner.style.setProperty(variable, `${size}px`);
       });
     }
 
