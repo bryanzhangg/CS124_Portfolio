@@ -28,7 +28,7 @@ const CSS = `
   .projects-label {
     line-height: 1.1;
     flex-shrink: 0;
-    font-size: clamp(2.5rem, 5.2vw, 4.7rem);
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0;

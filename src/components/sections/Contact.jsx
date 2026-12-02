@@ -98,7 +98,7 @@ const CSS = `
   /* ── Header (matches Projects / Skills) ───────── */
   .contact-label {
     line-height: 1.1;
-    font-size: clamp(2.7rem, 5.7vw, 5.2rem);
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0;
