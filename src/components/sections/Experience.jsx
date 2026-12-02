@@ -36,7 +36,7 @@ export default function Experience() {
     alignLogos();
     return () => observer.disconnect();
   }, [expanded]);
-  const renderEntry = ({ id, period, role, organization, logo, description, highlights = [], tags = [] }, index) => (
+  const renderEntry = ({ id, period, role, organization, logo, description, highlights = [] }, index) => (
     <li key={id} className="experience-entry">
       <div className="experience-date">
         <span className="experience-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -56,11 +56,6 @@ export default function Experience() {
         {highlights.length > 0 && (
           <ul className="experience-highlights">
             {highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
-          </ul>
-        )}
-        {tags.length > 0 && (
-          <ul className="experience-tags" aria-label="Skills and tools">
-            {tags.map((tag, i) => <li key={i}>{tag}</li>)}
           </ul>
         )}
       </article>
