@@ -87,7 +87,7 @@
 }
 
 #hero.lifting {
-  animation: lift-hero 540ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: lift-hero 680ms cubic-bezier(0.5, 0, 0.32, 1) both;
 }
 @keyframes lift-hero {
   to {
@@ -102,7 +102,12 @@
   place-items: center;
   font: 400 min(5.5vw, 5rem, 14svh) / 1 var(--mono);
   color: #f0e8d0;
-  animation: set-glyph 1ms var(--at) step-end both;
+  /* Keep the lower half visible until the next flap lands. */
+  visibility: hidden;
+  animation: set-glyph calc(2 * var(--cycle)) var(--at);
+}
+.flap-face:last-child {
+  animation-fill-mode: forwards;
 }
 .flap-face::before,
 .flap-face::after {
@@ -116,7 +121,7 @@
 .flap-face::before {
   clip-path: inset(0 0 50% 0);
   background: linear-gradient(#1c1c1c, #161616 46%, #040404 50%);
-  animation: flip-away 40ms calc(var(--at) + 25ms) ease-in forwards;
+  animation: flip-away 40ms calc(var(--at) + var(--cycle) - 40ms) ease-in forwards;
 }
 .flap-face:last-child::before {
   animation: none;
@@ -125,7 +130,7 @@
   clip-path: inset(50% 0 0);
   transform-origin: center;
   background: linear-gradient(#040404 50%, #161616 54%, #121212);
-  animation: flip-down 48ms var(--at) ease-out both;
+  animation: flip-down var(--cycle) var(--at) ease-out backwards;
 }
 .flap-tile:has(.flap-face)::after {
   content: "";
@@ -135,9 +140,7 @@
   background: #080808;
 }
 @keyframes set-glyph {
-  from {
-    visibility: hidden;
-  }
+  from,
   to {
     visibility: visible;
   }

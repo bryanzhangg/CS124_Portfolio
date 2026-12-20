@@ -2,29 +2,36 @@ import { useLayoutEffect, useEffect, useState, useRef } from "react";
 import { motion } from "../../scroll";
 import "./Hero.css";
 
+const cycleMs = 60;
+const staggerMs = 80;
+const holdMs = 520;
+const flips = Array.from({ length: 10 }, (_, i) => i + 1);
 const rows = [
-  ["BRYAN ZHANG", 0],
-  ["EE + CS @ UIUC", 2],
+  { text: "BRYAN ZHANG", line: 0, delay: 200 },
+  { text: "EE + CS @ UIUC", line: 2, delay: 600 },
 ];
 const compactRows = [
-  ["BRYAN", 0],
-  ["ZHANG", 1],
-  ["EE + CS", 3],
-  ["@ UIUC", 4],
+  { text: "BRYAN", line: 0, delay: 200 },
+  { text: "ZHANG", line: 1, delay: 200 },
+  { text: "EE + CS", line: 3, delay: 600 },
+  { text: "@ UIUC", line: 4, delay: 600 },
 ];
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-function Tile({ char, col, line }) {
+function Tile({ row, col }) {
+  const char = row?.text[col];
   if (!char || char === " ") return <span className="flap-tile" />;
-  const delay = 130 + line * 95 + col * 30;
+  const delay = row.delay + col * staggerMs;
   return (
     <span className="flap-tile">
-      {[0, 1, 2, 3].map((step) => (
+      {flips.map((step) => (
         <span
           key={step}
           className="flap-face"
-          style={{ "--at": delay + step * 65 + "ms" }}
-          data-letter={step === 3 ? char : letters[(col * 7 + line * 5 + step * 13) % letters.length]}
+          style={{ "--at": delay + step * cycleMs + "ms" }}
+          data-letter={
+            step === flips.length ? char : letters[(col * 7 + row.line * 5 + step * 13) % letters.length]
+          }
         />
       ))}
     </span>
@@ -37,6 +44,8 @@ export default function Hero({ ready, dismiss }) {
   const [played, setPlayed] = useState(false);
   const [timeout, setTimeoutReached] = useState(false);
   const lifting = played && (ready || timeout);
+  const { cols, count } = size;
+  const lines = cols < 14 ? compactRows : rows;
 
   useLayoutEffect(() => {
     const el = grid.current;
@@ -58,7 +67,14 @@ export default function Hero({ ready, dismiss }) {
   }, []);
 
   useEffect(() => {
-    const hold = setTimeout(() => setPlayed(true), 1490);
+    // The first flip starts after one cycle. Let the final flap settle before the hold.
+    const lastColumn = Math.max(...lines.map(({ text, delay }) => delay + (text.length - 1) * staggerMs));
+    const settled = lastColumn + (flips.length + 1) * cycleMs;
+    const hold = setTimeout(() => setPlayed(true), settled + holdMs);
+    return () => clearTimeout(hold);
+  }, [lines]);
+
+  useEffect(() => {
     // A failed asset or a stalled GPU must never lock the visitor out.
     const limit = setTimeout(() => setTimeoutReached(true), 4500);
     const skip = () => dismiss();
@@ -70,7 +86,6 @@ export default function Hero({ ready, dismiss }) {
     window.addEventListener("keydown", keys);
     motion.addEventListener("change", skip);
     return () => {
-      clearTimeout(hold);
       clearTimeout(limit);
       window.removeEventListener("portfolio-navigate", skip);
       window.removeEventListener("scroll", skip);
@@ -79,9 +94,7 @@ export default function Hero({ ready, dismiss }) {
     };
   }, [dismiss]);
 
-  const { cols, count } = size;
-  const lines = cols < 14 ? compactRows : rows;
-  const start = Math.floor((count - lines.at(-1)[1] - 1) / 2);
+  const start = Math.floor((count - lines.at(-1).line - 1) / 2);
   return (
     <section
       id="hero"
@@ -97,6 +110,7 @@ export default function Hero({ ready, dismiss }) {
           className="board-grid"
           ref={grid}
           style={{
+            "--cycle": cycleMs + "ms",
             gridTemplateColumns: `repeat(${cols || 1}, 1fr)`,
             gridTemplateRows: `repeat(${count || 1}, 1fr)`,
           }}
@@ -104,8 +118,7 @@ export default function Hero({ ready, dismiss }) {
           {Array.from({ length: cols * count }, (_, i) => {
             const col = i % cols,
               line = Math.floor(i / cols) - start;
-            const value = lines.find(([, offset]) => offset === line)?.[0];
-            return <Tile key={i} col={col} line={line} char={value?.[col]} />;
+            return <Tile key={i} col={col} row={lines.find((row) => row.line === line)} />;
           })}
         </div>
       </div>
