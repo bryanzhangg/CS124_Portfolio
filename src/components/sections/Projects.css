@@ -1,0 +1,531 @@
+#projects {
+  font:
+    400 16px/1.55 Inter,
+    sans-serif;
+  color: var(--ivory);
+  position: relative;
+  --space: clamp(14px, 1.6vw, 30px);
+  background: #050505;
+}
+#pinned {
+  height: calc(100svh - var(--nav-height));
+  width: 100%;
+  position: sticky;
+  top: var(--nav-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  --gutter: clamp(100px, 11vw, 210px);
+}
+.display {
+  height: var(--height);
+  display: flex;
+  flex: none;
+  position: relative;
+}
+.title-rail {
+  display: grid;
+  place-items: center;
+  width: var(--gutter);
+  flex: none;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+#projectTitle {
+  position: absolute;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  font: 700 var(--label, 80px) / 1 var(--font-title);
+  letter-spacing: 0.002em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px #d6cdbc;
+  margin: 0;
+  text-transform: uppercase;
+}
+#projectTitle span {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  -webkit-text-stroke: 1.2px var(--accent);
+  clip-path: inset(-3px calc(100% - var(--fill, 0%)) -4px -3px);
+  filter: drop-shadow(0 0 8px #ffac3829);
+}
+#viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  overflow: clip;
+  height: calc(100% + 52px);
+  margin-left: -19px;
+  outline-offset: -3px;
+  touch-action: pan-y pinch-zoom;
+}
+#strip {
+  padding: 26px 0 26px 19px;
+  display: grid;
+  grid-template-columns: var(--first) var(--feature) var(--third) var(--third);
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space);
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+.project {
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  min-width: 0;
+  outline: none !important;
+  transition: transform 0.33s var(--curve);
+  text-align: left;
+  display: block;
+  touch-action: inherit;
+}
+.project:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.project:nth-child(4) {
+  grid-column: 3/5;
+  grid-row: 1;
+}
+.glass,
+.art,
+.art img,
+.art svg,
+.art:after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: hidden;
+}
+.glass {
+  background: #171716;
+  transform: translateZ(0);
+  filter: brightness(calc(0.965 - 0.16 * var(--edge, 0))) saturate(0.89);
+  transition: filter 0.24s ease-out;
+}
+.art img,
+.art svg {
+  pointer-events: none;
+  object-fit: cover;
+  user-select: none;
+}
+.art {
+  background: #121211;
+}
+.art.habit {
+  background: radial-gradient(ellipse at 50% 40%, #233d38, #0b1716 75%);
+}
+.art.habit svg {
+  width: 115%;
+  height: 90%;
+  left: -7.5%;
+  top: 0;
+}
+.art.wagerly img {
+  object-position: 50% 50%;
+  height: 96%;
+  top: -11%;
+  mask-image: linear-gradient(#000 71%, transparent 77%);
+}
+.art.wagerly {
+  background: #272353;
+}
+.art.dash img,
+.art.avionics img,
+.art.sensor img,
+.art.back img {
+  height: 84%;
+  object-fit: contain;
+  top: 0;
+}
+.art.dash img {
+  object-fit: cover;
+  height: 97%;
+  top: -7%;
+  mask-image: linear-gradient(black 82%, transparent);
+}
+.art.sensor img {
+  object-fit: cover;
+  mask-image: linear-gradient(black 80%, transparent);
+  height: 108%;
+  width: 124%;
+  left: -12%;
+  top: -14%;
+}
+.art.avionics img {
+  height: 95%;
+  top: -13%;
+  width: 100%;
+  mask-image: linear-gradient(black 81%, transparent);
+  object-fit: cover;
+}
+.art.dash,
+.art.sensor,
+.art.avionics,
+.art.back {
+  background: linear-gradient(#040404, #505050);
+}
+.art.plane img {
+  object-position: 49% 46%;
+}
+.glass:before,
+.glass:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  z-index: 1;
+}
+.glass:before {
+  transition: opacity 0.26s;
+  background:
+    repeating-linear-gradient(0deg, #00000036 0px, #00000036 1px, transparent 1.3px, transparent 3.3px),
+    radial-gradient(ellipse 79% 77% at 50% 44%, transparent 38%, #110c0760 76%, #070707b0),
+    linear-gradient(150deg, #fff2, transparent 26%);
+  opacity: calc(0.28 + var(--edge, 0) * 0.38);
+}
+.glass:after {
+  background: linear-gradient(to top, #050505f5 0%, #070707c9 11%, #09090900 41%);
+  box-shadow: inset 0 0 0 1px #fff1;
+}
+.project:nth-child(3) .glass:after {
+  background: linear-gradient(to top, #060606eb, transparent 29%);
+}
+@media (min-width: 801px) and (min-aspect-ratio: 10/11) {
+  .project .art.plane {
+    background: #19202b;
+  }
+  .project .art.plane img {
+    height: 88%;
+    mask-image: linear-gradient(black 77%, transparent);
+    object-position: var(--aircraft-x, 49%) center;
+  }
+}
+.card-caption {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  bottom: clamp(18px, 1.8vw, 42px);
+  left: clamp(19px, 2vw, 45px);
+  right: 19px;
+  z-index: 2;
+  line-height: 1.15;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.project:nth-child(3) .card-caption {
+  transform: translateX(var(--avoid, 0px));
+}
+
+.card-caption small {
+  color: #ddd7cd;
+  font: 400 clamp(10px, 0.79vw, 14px) / 1.35 var(--mono);
+  letter-spacing: 0.095em;
+}
+.card-caption small b {
+  margin-right: 0.7em;
+  color: var(--accent);
+  font-weight: 400;
+}
+.card-caption strong {
+  font: 600 clamp(15px, 1.53vw, 34px) / 1.15 var(--font-title);
+  letter-spacing: -0.012em;
+  color: #f0ece4;
+}
+.card-caption i {
+  font:
+    400 1.05em/1 Inter,
+    sans-serif;
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    transform 0.24s 0.09s,
+    opacity 0.24s 0.09s;
+  color: var(--accent);
+}
+.project:nth-child(3) .card-caption strong {
+  font-size: clamp(21px, 2.42vw, 52px);
+}
+.corners {
+  position: absolute;
+  pointer-events: none;
+  inset: -15px;
+  opacity: 0;
+  color: var(--accent);
+  --length: 14px;
+  --line: 1.5px;
+  background:
+    linear-gradient(currentColor, currentColor) left top/var(--length) var(--line),
+    linear-gradient(currentColor, currentColor) left top/var(--line) var(--length),
+    linear-gradient(currentColor, currentColor) right top/var(--length) var(--line),
+    linear-gradient(currentColor, currentColor) right top/var(--line) var(--length),
+    linear-gradient(currentColor, currentColor) left bottom/var(--length) var(--line),
+    linear-gradient(currentColor, currentColor) left bottom/var(--line) var(--length),
+    linear-gradient(currentColor, currentColor) right bottom/var(--length) var(--line),
+    linear-gradient(currentColor, currentColor) right bottom/var(--line) var(--length);
+  background-repeat: no-repeat;
+  transition:
+    inset 0.27s var(--curve),
+    opacity 0.19s;
+}
+.project.on {
+  transform: scale(1.014);
+  z-index: 3;
+}
+.project.on .glass {
+  filter: none;
+}
+.project.on .glass:before {
+  opacity: 0;
+}
+.project.on .corners {
+  inset: -6px;
+  opacity: 1;
+  transition-delay: 0.07s;
+}
+.project.on .card-caption i {
+  opacity: 1;
+  transform: none;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  gap: 18px;
+  padding: 0 clamp(22px, 3.7vw, 78px) 0 var(--gutter);
+  font: 400 13px/1 var(--mono);
+  margin-top: clamp(20px, 4.2svh, 50px);
+}
+#pageNumber {
+  color: var(--accent);
+}
+.total {
+  color: #aaa79f;
+}
+#seek {
+  appearance: none;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  height: 24px;
+  touch-action: none;
+  background: linear-gradient(to right, var(--accent) var(--progress, 0%), #484640 var(--progress, 0%)) left
+    center/100% 1px no-repeat;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  height: 8px;
+  width: 8px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0;
+}
+#seek::-moz-range-thumb {
+  height: 8px;
+  width: 8px;
+  background: var(--accent);
+  border: none;
+  border-radius: 0;
+}
+.gallery-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: 16px;
+}
+#projects .gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: color 0.2s;
+}
+.gallery-controls .bracket-button::before {
+  inset: 3px 2px;
+}
+.gallery-controls svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+#projects .gallery-controls button:disabled:not(.project-filter) {
+  cursor: default;
+}
+.gallery-controls button:disabled:not(.project-filter) svg {
+  opacity: 0.38;
+}
+#projects .gallery-controls button:is(:enabled, .project-filter):is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+@media (max-width: 800px), (max-aspect-ratio: 10/11) {
+  #pinned {
+    --gutter: 6vw;
+    justify-content: center;
+  }
+  .display {
+    flex-direction: column;
+    height: auto;
+  }
+  .title-rail {
+    height: auto;
+    display: block;
+    width: 100%;
+    padding-left: var(--gutter);
+    margin-bottom: 3svh;
+  }
+  #projectTitle {
+    display: inline-block;
+    position: relative;
+    transform: none;
+    font-size: clamp(32px, 9.6vw, 72px);
+    -webkit-text-stroke-width: 1px;
+  }
+  #viewport {
+    height: calc(var(--height) + 34px);
+    width: 100%;
+    flex: none;
+    margin-left: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y pinch-zoom;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+  }
+  #strip {
+    padding: 17px var(--gutter);
+    grid-template-columns: repeat(3, 83vw);
+    gap: 16px;
+  }
+  #strip .project {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  #strip .project.on {
+    transform: none;
+  }
+  #strip .glass {
+    transition:
+      filter 0.22s,
+      scale 0.24s var(--curve);
+  }
+  #strip .project.on .glass {
+    scale: 1.012;
+  }
+  #strip .project:nth-child(odd) {
+    scroll-snap-align: start;
+  }
+  #strip .project .card-caption strong {
+    font-size: clamp(16px, 4.6vw, 26px);
+  }
+  .project:nth-child(3) .glass:after {
+    background: linear-gradient(to top, #030303eb, transparent 50%);
+  }
+  .project .art.avionics img {
+    height: 84%;
+    top: 0;
+    object-fit: contain;
+    background: linear-gradient(#050505, #404040);
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  .project .art.dash img {
+    width: 100%;
+    left: 0;
+    top: 0;
+    height: 85%;
+    object-fit: contain;
+    background: linear-gradient(#070707, #505050);
+    mask-image: linear-gradient(black 79%, transparent 100%);
+  }
+  .project .art.sensor img {
+    width: 112%;
+    left: -6%;
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, black 20%, black 86%, transparent);
+    height: 100%;
+    top: -11%;
+  }
+  .project .art.wagerly img {
+    object-fit: contain;
+    width: 130%;
+    left: -15%;
+  }
+  .card-caption {
+    left: 20px;
+    bottom: 18px;
+    gap: 4px;
+  }
+
+  .card-caption i {
+    right: 0;
+    opacity: 0.88;
+    transform: none;
+  }
+  .transport {
+    padding-inline: 6vw;
+    margin-top: 1svh;
+    gap: 12px;
+  }
+  .gallery-controls {
+    margin-left: 2px;
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .transport {
+    gap: 7px;
+  }
+}
+@media (max-width: 800px) and (max-height: 640px) {
+  .project .art.dash img {
+    height: 77%;
+  }
+}
+@media (max-height: 530px) {
+  .project .glass:after {
+    background: linear-gradient(to top, #050505 0%, #050505d9 26%, transparent 60%);
+  }
+  .card-caption {
+    bottom: 10px;
+    left: 15px;
+    gap: 2px;
+  }
+
+  .card-caption strong,
+  #strip .project .card-caption strong {
+    font-size: 14px;
+  }
+  .title-rail {
+    margin-bottom: 0;
+  }
+  #projectTitle {
+    font-size: clamp(21px, 6svh, 34px);
+  }
+  .transport {
+    height: 34px;
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#hardware, #projects) *,
+  :is(#hardware, #projects) *:after,
+  :is(#hardware, #projects) *:before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

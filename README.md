@@ -1,5 +1,20 @@
 # Personal Portfolio v.1
 
+## Homepage and TLDR
+
+The split-flap intro covers the homepage while its images, fonts and PCB load.
+The PCB renderer loads Three.js on demand. Its texture worker and WebGL renderer
+have independent canvas fallbacks. A section link such as `/#projects` skips
+the intro. `/tldr` presents the same projects, roles and contact links in a
+condensed layout.
+
+The PCB and gallery use the short names and artwork in `src/data/featured.js`.
+The current board has six project pads and four experience pads. Run
+`node --test tests/pcb.test.mjs` to check the marker locations, pad endpoints
+and trace clearance in both orientations. The desktop gallery's `pace` in
+`src/components/sections/gallery.js` sets the vertical scroll distance per
+pixel of sideways travel.
+
 ## Project pages
 
 Every project uses `/projects/:slug`. Shared metadata and homepage ordering live in
@@ -22,7 +37,7 @@ Projects without a registry entry continue using the default template. Remove an
 entry to revert a custom page without changing its URL or homepage card.
 
 Custom pages load on demand. Import heavy interactive features from their own page,
-and defer loading large model assets until needed. No 3D dependencies are installed.
+and defer loading large model assets until needed.
 Provide static fallbacks and keyboard-accessible alternatives for interactive media.
 
 Scope CSS under a unique page class. Project sections grow naturally instead of

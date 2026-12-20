@@ -5,8 +5,6 @@ import { useLayoutEffect } from "react";
 export default function useSectionNotches() {
   useLayoutEffect(() => {
     const transitions = [
-      { owner: "#experience", section: "#experience", divider: ".experience-header", variable: "--experience-cut" },
-      { owner: "#experience", section: "#projects", divider: ".projects-divider", variable: "--experience-exit-cut" },
       { owner: "#contact", section: "#contact", divider: ".contact-divider", variable: "--contact-cut" },
     ].map(config => ({
       ...config,

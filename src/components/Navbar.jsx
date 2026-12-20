@@ -1,12 +1,7 @@
-import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
-
-const NAV_LINKS = [
-  { label: "ABOUT",    id: "about"    },
-  { label: "EXPERIENCE", id: "experience" },
-  { label: "PROJECTS", id: "projects" },
-  { label: "CONTACT",  id: "contact"  },
-];
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { sections } from "../data/featured";
+import { jumpTo, clamp } from "../scroll";
 
 const CSS = `
   .site-nav {
@@ -27,6 +22,18 @@ const CSS = `
     letter-spacing: 0.04em;
     color: #d4cfc6;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .nav-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
   }
 
   .nav-left {
@@ -197,7 +204,7 @@ const CSS = `
   }
 
   /* ── Mobile overrides ──────────────────────────── */
-  @media (max-width: 768px) {
+  @media (max-width: 820px) {
     .site-nav, .nav-mobile-menu {
       background: #111;
     }
@@ -219,67 +226,91 @@ const CSS = `
 export default function Navbar() {
   const { pathname } = useLocation();
   const onHome = pathname === "/";
+  const bar = useRef(null);
+  useLayoutEffect(() => {
+    function update() {
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      bar.current.style.transform = `scaleX(${distance > 0 ? clamp(scrollY / distance) : 0})`;
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!menuOpen) return;
-    function close() { setMenuOpen(false); }
+    function close() {
+      setMenuOpen(false);
+    }
     window.addEventListener("scroll", close, { passive: true, once: true });
     return () => window.removeEventListener("scroll", close);
   }, [menuOpen]);
 
   function handleClick(e, id) {
-    if (onHome) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (onHome && id !== "tldr") {
       e.preventDefault();
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      jumpTo(id);
     }
     setMenuOpen(false);
   }
+
+  const links = sections.map((label) => {
+    const id = label.toLowerCase();
+    return (
+      <li key={id}>
+        <Link
+          to={id === "tldr" ? "/tldr" : "/#" + id}
+          aria-current={id === "tldr" && pathname === "/tldr" ? "page" : undefined}
+          onClick={(e) => handleClick(e, id)}
+        >
+          {label.toUpperCase()}
+        </Link>
+      </li>
+    );
+  });
 
   return (
     <>
       <style>{CSS}</style>
       <nav className="site-nav">
-        <a
+        <span className="nav-progress" ref={bar} aria-hidden="true" />
+        <Link
           className="nav-left"
-          href="/"
+          to="/"
           aria-label="Bryan Zhang — home"
-          onClick={(e) => {
-            if (onHome) {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-            setMenuOpen(false);
-          }}
+          onClick={(e) => handleClick(e, "hardware")}
         >
-          <span className="nav-initials" aria-hidden="true">B<span className="nav-initials-separator" />Z</span>
-        </a>
+          <span className="nav-initials" aria-hidden="true">
+            B<span className="nav-initials-separator" />Z
+          </span>
+        </Link>
 
-        <ul className="nav-links">
-          {NAV_LINKS.map(({ label, id }) => (
-            <li key={id}>
-              <a href={`/#${id}`} onClick={(e) => handleClick(e, id)}>{label}</a>
-            </li>
-          ))}
-        </ul>
+        <ul className="nav-links">{links}</ul>
 
         <button
           className={`nav-hamburger${menuOpen ? " open" : ""}`}
-          onClick={() => setMenuOpen(o => !o)}
+          onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-links"
         >
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </button>
       </nav>
 
-      <div className={`nav-mobile-menu${menuOpen ? " open" : ""}`}>
-        <ul className="nav-mobile-links">
-          {NAV_LINKS.map(({ label, id }) => (
-            <li key={id}>
-              <a href={`/#${id}`} onClick={(e) => handleClick(e, id)}>{label}</a>
-            </li>
-          ))}
-        </ul>
+      <div id="mobile-links" inert={!menuOpen} className={`nav-mobile-menu${menuOpen ? " open" : ""}`}>
+        <ul className="nav-mobile-links">{links}</ul>
       </div>
     </>
   );

@@ -1,5 +1,9 @@
 :root {
   --nav-height: 56px;
+  --accent: #ffad41;
+  --ivory: #e0d8cc;
+  --mono: 'B612 Mono', monospace;
+  --curve: cubic-bezier(.24,.76,.21,1);
   --font-title: 'Orbitron', 'Inter', sans-serif;
   /* Dark dividers have received two successive 15% contrast increases. */
   --section-divider-dark: #232323;

@@ -1,15 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 import Footer from "../Footer";
 import fsaeCar, { CAR_COLUMNS, CAR_ROWS, CAR_LETTER_SPACING, CAR_LINE_HEIGHT } from "../../data/fsaeCar";
-// TODO: fill in your actual contact details
-const TILES = [
-  { label: "Email",    value: "bryanz4@illinois.edu",        href: "mailto:bryanz4@illinois.edu" },
-  { label: "LinkedIn", value: "linkedin.com/in/bryanz4/", href: "https://linkedin.com/in/bryanz4/" },
-  { label: "Phone",    value: "+1 (205) 215-6515",     href: "tel:+12052156515" },
-];
+import TILES from "../../data/contact";
+import { stopGlide, isJumping } from "../../scroll";
 
 const CSS = `
   .contact-scroll-track {
+    scroll-margin-top: var(--nav-height);
     position: relative;
   }
 
@@ -221,7 +218,14 @@ export default function Contact() {
     let previousY = window.scrollY;
     let touchY = null;
 
+    function onNavigate(event) {
+      // A direct URL or Jump should go straight to the pinned contact header.
+      holdUntil = 0;
+      if (event.detail === "contact") pauseConsumed = true;
+    }
+
     function beginPause(y) {
+      stopGlide();
       pauseConsumed = true;
       holdY = y;
       holdUntil = performance.now() + 360;
@@ -283,7 +287,10 @@ export default function Contact() {
       const { baseHeight, growth, viewportHeight, revealTravel } = metrics;
       const stopY = window.scrollY + track.getBoundingClientRect().top + baseHeight - viewportHeight;
       // Catch touch inertia and scrollbar/keyboard crossings as well as wheels.
-      if (!pauseConsumed && previousY < stopY && window.scrollY >= stopY) beginPause(stopY);
+      if (!pauseConsumed && previousY < stopY && window.scrollY >= stopY) {
+        if (isJumping()) pauseConsumed = true;
+        else beginPause(stopY);
+      }
       if (performance.now() < holdUntil && window.scrollY > holdY) {
         window.scrollTo({ top: holdY, behavior: "instant" });
       }
@@ -294,7 +301,8 @@ export default function Contact() {
       }
       // Contact scrolls normally to its full height before any drawing starts.
       // Only the final reveal has a sticky runway; earlier sections stay put.
-      const progress = Math.max(0, Math.min(1, (distance - growth) / revealTravel));
+      const progress = distance >= growth + revealTravel - 1 ? 1
+        : Math.max(0, (distance - growth) / revealTravel);
       if (progress === previousProgress) return;
       previousProgress = progress;
       const eased = 1 - (1 - progress) ** 2;
@@ -375,6 +383,7 @@ export default function Contact() {
     observer.observe(content);
     observer.observe(viewportRef.current);
     observer.observe(footer);
+    window.addEventListener("portfolio-navigate", onNavigate);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -388,6 +397,7 @@ export default function Contact() {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener("portfolio-navigate", onNavigate);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("wheel", onWheel);
