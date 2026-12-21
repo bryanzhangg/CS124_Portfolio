@@ -5,6 +5,7 @@ import "./Hero.css";
 const cycleMs = 60;
 const staggerMs = 80;
 const holdMs = 520;
+const skipKeys = ["Tab", "Escape", "Enter", " ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"];
 const flips = Array.from({ length: 10 }, (_, i) => i + 1);
 const rows = [
   { text: "BRYAN ZHANG", line: 0, delay: 200 },
@@ -69,7 +70,7 @@ export default function Hero({ ready, dismiss }) {
   useEffect(() => {
     // The first flip starts after one cycle. Let the final flap settle before the hold.
     const lastColumn = Math.max(...lines.map(({ text, delay }) => delay + (text.length - 1) * staggerMs));
-    const settled = lastColumn + (flips.length + 1) * cycleMs;
+    const settled = motion.matches ? 0 : lastColumn + (flips.length + 1) * cycleMs;
     const hold = setTimeout(() => setPlayed(true), settled + holdMs);
     return () => clearTimeout(hold);
   }, [lines]);
@@ -77,20 +78,22 @@ export default function Hero({ ready, dismiss }) {
   useEffect(() => {
     // A failed asset or a stalled GPU must never lock the visitor out.
     const limit = setTimeout(() => setTimeoutReached(true), 4500);
-    const skip = () => dismiss();
-    const keys = (event) => {
-      if (["Tab", "Escape", "Enter", " "].includes(event.key)) skip();
+    const onKeyDown = (event) => {
+      if (skipKeys.includes(event.key)) dismiss();
     };
-    window.addEventListener("portfolio-navigate", skip);
-    window.addEventListener("scroll", skip, { passive: true });
-    window.addEventListener("keydown", keys);
-    motion.addEventListener("change", skip);
+    // Restoring a scroll position or section link on reload is not a user skip.
+    window.addEventListener("pointerdown", dismiss);
+    window.addEventListener("wheel", dismiss, { passive: true });
+    window.addEventListener("popstate", dismiss);
+    window.addEventListener("keydown", onKeyDown);
+    motion.addEventListener("change", dismiss);
     return () => {
       clearTimeout(limit);
-      window.removeEventListener("portfolio-navigate", skip);
-      window.removeEventListener("scroll", skip);
-      window.removeEventListener("keydown", keys);
-      motion.removeEventListener("change", skip);
+      window.removeEventListener("pointerdown", dismiss);
+      window.removeEventListener("wheel", dismiss);
+      window.removeEventListener("popstate", dismiss);
+      window.removeEventListener("keydown", onKeyDown);
+      motion.removeEventListener("change", dismiss);
     };
   }, [dismiss]);
 
@@ -100,7 +103,6 @@ export default function Hero({ ready, dismiss }) {
       id="hero"
       aria-hidden="true"
       className={lifting ? "lifting" : ""}
-      onPointerDown={dismiss}
       onAnimationEnd={(e) => {
         if (e.animationName === "lift-hero") dismiss();
       }}

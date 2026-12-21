@@ -3,10 +3,13 @@
 ## Homepage and TLDR
 
 The split-flap intro covers the homepage while its images, fonts and PCB load.
+It replays on browser reloads at any URL, including section links, projects and
+`/tldr`. Reduced-motion reloads show the finished tiles briefly. Navigation
+within the site and direct links to sections or other pages skip the intro.
+
 The PCB renderer loads Three.js on demand. Its texture worker and WebGL renderer
-have independent canvas fallbacks. A section link such as `/#projects` skips
-the intro. `/tldr` presents the same projects, roles and contact links in a
-condensed layout.
+have independent canvas fallbacks. `/tldr` presents the same projects, roles
+and contact links in a condensed layout.
 
 The PCB and gallery use the short names and artwork in `src/data/featured.js`.
 The current board has six project pads and four experience pads. Run

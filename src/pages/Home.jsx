@@ -1,14 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import "./Home.css";
-import Hero from "../components/sections/Hero";
 import Board from "../components/pcb/Board";
 import About from "../components/sections/About";
 import Experience from "../components/sections/Experience";
 import Projects from "../components/sections/Projects";
 import Contact from "../components/sections/Contact";
 import useSectionNotches from "../components/useSectionNotches";
-import { jumpTo, motion, setupScroll } from "../scroll";
+import { jumpTo, setupScroll } from "../scroll";
 import experience from "../data/experience";
 import { featured, headshot } from "../data/featured";
 
@@ -34,15 +33,12 @@ function warmAssets() {
   return assets;
 }
 
-export default function Home() {
+export default function Home({ loading, onReady }) {
   useSectionNotches();
   const { hash, key } = useLocation();
-  const [intro, setIntro] = useState(() => key === "default" && !hash && !motion.matches);
-  const [ready, setReady] = useState(false);
-  const dismiss = useCallback(() => setIntro(false), []);
   const boardReady = useCallback(() => {
-    warmAssets().then(() => setReady(true));
-  }, []);
+    warmAssets().then(onReady);
+  }, [onReady]);
 
   useLayoutEffect(setupScroll, []);
   useLayoutEffect(() => {
@@ -50,16 +46,24 @@ export default function Home() {
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [hash, key]);
   useEffect(() => {
-    warmAssets();
-  }, []);
+    const loaded = warmAssets();
+    if (!loading || !hash) return;
+    // Font loading can change the height of sections above the reload target.
+    let active = true;
+    loaded.then(() => {
+      if (active) jumpTo(hash.slice(1), true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [hash, loading]);
 
   return (
     <main className="portfolio-home">
       <h1 className="screen-reader-only">
         Bryan Zhang — Electrical Engineering and Computer Science at UIUC
       </h1>
-      {intro && <Hero ready={ready} dismiss={dismiss} />}
-      <Board loading={intro} onReady={boardReady} />
+      <Board loading={loading} onReady={boardReady} />
       <Projects />
       <Experience />
       <About />

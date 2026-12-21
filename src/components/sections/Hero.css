@@ -163,3 +163,16 @@
     font-size: min(8vw, 3.5rem, 10svh);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .flap-face,
+  .flap-face::before,
+  .flap-face::after {
+    animation: none;
+  }
+  .flap-face:last-child {
+    visibility: visible;
+  }
+  #hero.lifting {
+    animation-duration: 0s;
+  }
+}
