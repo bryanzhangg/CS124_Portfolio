@@ -102,7 +102,7 @@
   box-shadow: -2px 4px 10px #3531251a;
   /* Stop the tab shadow where it joins the sheet. */
   clip-path: inset(-18px 0 -18px -18px);
-  transform-origin: left;
+  transform-origin: top;
   animation: extend-tab 175ms var(--curve) both;
 }
 .experience-card:focus-visible {
@@ -299,7 +299,7 @@
 }
 @keyframes extend-tab {
   from {
-    transform: scaleX(0);
+    transform: scaleY(0);
   }
 }
 @keyframes reveal-sheet {
@@ -454,8 +454,6 @@
   .experience-card[aria-expanded="true"]::after {
     inset: 0 0 -1px;
     clip-path: inset(-18px -18px 0);
-    transform-origin: top;
-    animation-name: extend-tab-down;
   }
   .experience-organization {
     font-size: clamp(12px, 3.4vw, 20px);
@@ -467,11 +465,6 @@
     flex: 0 1 calc((100vw - 2 * var(--gutter)) * 22 / 17);
     border-left: 1px solid var(--rule);
     box-shadow: 0 5px 9px #35312515;
-  }
-}
-@keyframes extend-tab-down {
-  from {
-    transform: scaleY(0);
   }
 }
 @media (max-width: 355px) {
