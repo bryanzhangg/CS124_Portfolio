@@ -1,5 +1,5 @@
 .portfolio-home {
-  --section-cut: clamp(32px, 6vw, 88px);
+  --section-cut: clamp(64px, 32px + 5.5vw, 112px);
   --projects-background: #050505;
   padding-top: var(--nav-height);
 }

@@ -1,5 +1,8 @@
 .portfolio-home {
   --gutter: clamp(100px, 11vw, 210px);
+  --title-size: var(--section-label, 80px);
+  /* The vertical titles are centered in their rails. */
+  --title-inset: max(0px, (var(--gutter) - var(--title-size)) / 2);
 }
 .title-rail {
   display: grid;
@@ -11,8 +14,9 @@
   pointer-events: none;
 }
 .section-title,
-.about-heading {
-  font: 700 var(--section-label, 80px) / 1 var(--font-title);
+.about-heading,
+.contact-label {
+  font: 700 var(--title-size) / 1 var(--font-title);
   letter-spacing: 0.002em;
   text-transform: uppercase;
 }
@@ -36,12 +40,14 @@
 @media (max-width: 800px), (max-aspect-ratio: 10/11) {
   .portfolio-home {
     --gutter: 6vw;
+    --title-inset: var(--gutter);
+    --title-size: clamp(32px, 9.6vw, 72px);
   }
   .title-rail {
     height: auto;
     display: block;
     width: 100%;
-    padding-left: var(--gutter);
+    padding-left: var(--title-inset);
     margin-bottom: 3svh;
     line-height: 1;
   }
@@ -52,8 +58,8 @@
     -webkit-text-stroke-width: min(2px, 0.06em);
   }
   .section-title,
-  .about-heading {
-    font-size: clamp(32px, 9.6vw, 72px);
+  .about-heading,
+  .contact-label {
     letter-spacing: 1px;
   }
 }
@@ -61,8 +67,7 @@
   .title-rail {
     margin-bottom: 0;
   }
-  .section-title,
-  .about-heading {
-    font-size: clamp(21px, 6svh, 34px);
+  .portfolio-home {
+    --title-size: clamp(21px, 6svh, 34px);
   }
 }

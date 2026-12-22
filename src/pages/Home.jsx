@@ -6,7 +6,6 @@ import About from "../components/sections/About";
 import Experience from "../components/sections/Experience";
 import Projects from "../components/sections/Projects";
 import Contact from "../components/sections/Contact";
-import useSectionNotches from "../components/useSectionNotches";
 import { jumpTo, setupScroll } from "../scroll";
 import experience from "../data/experience";
 import { featured, headshot } from "../data/featured";
@@ -34,7 +33,6 @@ function warmAssets() {
 }
 
 export default function Home({ loading, onReady }) {
-  useSectionNotches();
   const { hash, key } = useLocation();
   const boardReady = useCallback(() => {
     warmAssets().then(onReady);

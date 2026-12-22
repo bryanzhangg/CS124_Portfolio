@@ -7,19 +7,6 @@
   --font-title: 'Orbitron', 'Inter', sans-serif;
   /* Dark dividers have received two successive 15% contrast increases. */
   --section-divider-dark: #232323;
-  --section-divider-light: #24242437;
-}
-
-.contact-divider {
-  display: block;
-  flex-shrink: 0;
-  box-sizing: content-box;
-  height: 1px;
-  padding: 0;
-  border: none;
-  background: var(--section-divider-light);
-  transform: translateY(var(--divider-pixel-offset, 0px));
-  width: 100%;
 }
 
 body {
@@ -28,8 +15,7 @@ body {
 }
 
 .projects-label,
-.skills-label,
-.contact-label {
+.skills-label {
   font-family: var(--font-title);
   text-transform: uppercase;
   overflow-wrap: anywhere;

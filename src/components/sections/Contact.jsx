@@ -25,7 +25,6 @@ const CSS = `
   }
 
   #contact {
-    --contact-gutter: 9rem;
     position: relative;
     height: auto;
     overflow: visible;
@@ -41,14 +40,14 @@ const CSS = `
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    padding: 3rem var(--contact-gutter) clamp(1rem, 4dvh, 2.5rem);
+    gap: clamp(1rem, 3.6dvh, 2.25rem);
+    padding: clamp(1.5rem, 5.3dvh, 3rem) var(--title-inset) clamp(0.75rem, 2.8dvh, 2rem);
   }
 
   .contact-car {
     position: absolute;
     bottom: 3px;
-    left: var(--contact-gutter);
-    right: var(--contact-gutter);
+    inset-inline: var(--title-inset);
     margin: 0;
     overflow: hidden;
     clip-path: inset(100% 0 0);
@@ -91,22 +90,10 @@ const CSS = `
     pointer-events: none;
   }
 
-  /* ── Header (matches Projects / Skills) ───────── */
   .contact-label {
-    line-height: 1.1;
-    font-size: clamp(2.2rem, 4.5vw, 4rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
     margin: 0;
     color: #191919;
-  }
-
-  .contact-divider {
-    height: 1px;
-    background: var(--section-divider-light);
-    border: none;
-    margin: 1rem 0 1.2rem;
-    width: 100%;
+    text-wrap: balance;
   }
 
   /* ── Tile row ─────────────────────────────────── */
@@ -172,19 +159,55 @@ const CSS = `
   .contact-tile:hover .contact-tile-value { color: #514d46; }
   .contact-tile:focus-visible { outline: 2px solid #514d46; outline-offset: 4px; }
 
+  @media (max-width: 1024px) {
+    .contact-tiles { gap: 1rem; }
+    .contact-tile { padding: 0.75rem; }
+    .contact-tile-value {
+      font-size: clamp(0.65rem, 1.25vw, 0.8rem);
+      letter-spacing: 0.04em;
+    }
+  }
+
   @media (max-width: 768px) {
     .contact-content { padding-top: 2.5rem; }
-    #contact {
-      --contact-gutter: 1.5rem;
-    }
     .contact-tiles {
       flex-direction: column;
       align-items: stretch;
-      gap: 1rem;
     }
     .contact-tile {
       flex: 0 0 auto;
+      padding: clamp(0.75rem, 2.4dvh, 1rem);
     }
+    .contact-tile-value { font-size: 0.8rem; letter-spacing: 0.08em; }
+  }
+
+  @media (max-width: 355px) {
+    .contact-label { letter-spacing: normal; }
+    .contact-tile-value { font-size: 0.75rem; }
+  }
+
+  @media (max-width: 768px) and (max-height: 530px) {
+    .contact-content { padding-block: 1rem 0.5rem; }
+    .contact-tiles { gap: 0.5rem; }
+    .contact-tile { padding: 0.5rem; }
+    .contact-tile-label { letter-spacing: 0.08em; }
+    .contact-tile-value { font-size: clamp(0.625rem, 2vw, 0.8rem); letter-spacing: 0.025em; }
+  }
+
+  @media (min-width: 568px) and (max-width: 768px) and (max-height: 530px) {
+    .contact-tiles { flex-direction: row; }
+    .contact-tile { flex: 1 1 auto; }
+    .contact-tile-value { font-size: 1.65vw; }
+  }
+
+  @media (max-width: 567px) and (max-height: 530px) {
+    .contact-tile {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .contact-tile-label { margin: 0; }
   }
 `;
 
@@ -329,7 +352,7 @@ export default function Contact() {
       const baseHeight = baseContactHeight + footerHeight;
       context.font = `100px ${getComputedStyle(art).fontFamily}`;
       const glyphWidth = context.measureText("@").width / 100;
-      const widthFontSize = car.clientWidth * 0.92 / (CAR_COLUMNS * (glyphWidth + CAR_LETTER_SPACING));
+      const widthFontSize = car.clientWidth * 0.99 / (CAR_COLUMNS * (glyphWidth + CAR_LETTER_SPACING));
       const carSpace = Math.max(0, contactHeight - baseContactHeight - 16);
       // Fit both axes proportionally instead of making Contact taller than
       // the space below the navbar on short or wide displays.
@@ -415,8 +438,7 @@ export default function Contact() {
         <div className="contact-ending" ref={endingRef}>
           <section id="contact" ref={sectionRef} aria-labelledby="contact-title">
             <div className="contact-content" ref={contentRef}>
-              <h2 id="contact-title" className="contact-label">Let's Get in Touch</h2>
-              <hr className="contact-divider" />
+              <h2 id="contact-title" className="contact-label">Get in Touch</h2>
               <div className="contact-tiles-wrapper">
                 <div className="contact-tiles">
                   {TILES.map(({ label, value, href }) => (
