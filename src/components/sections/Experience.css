@@ -233,7 +233,7 @@
   padding: 0;
   list-style: none;
   font:
-    400 clamp(14px, 3.25cqw, 22px) / 1.56 Inter,
+    400 clamp(13.5px, 3.1cqw, 21px) / 1.56 Inter,
     sans-serif;
   color: #26251f;
 }
@@ -325,7 +325,7 @@
   }
   .sheet-description {
     margin: 2.5cqh 0;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.4;
   }
   .sheet-description li + li {
