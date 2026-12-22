@@ -1,228 +1,41 @@
-
-const CSS = `
-  .about-section {
-    position: relative;
-    box-sizing: border-box;
-    display: flex;
-    align-items: stretch;
-    padding: 4rem 9rem 2.5rem;
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-
-  .about-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: stretch;
-    gap: 6rem;
-    width: 100%;
-  }
-
-  /* ── Left: text ───────────────────────────────── */
-  .about-text-col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.4rem;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .about-heading {
-    font-size: clamp(2.4rem, 4.5vw, 4.5rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #f0ece4;
-    margin: 0;
-    line-height: 1.1;
-    text-shadow:
-       6px 2px 8px rgba(255, 210, 0, 0.55),
-      -6px -2px 8px rgba(30, 100, 255, 0.55);
-    transition: text-shadow 0.15s ease-out;
-  }
-
-  .about-heading:hover {
-    text-shadow: none;
-  }
-
-  .about-sub {
-    /* TODO: fill in role / one-liner */
-    font-size: clamp(0.75rem, 1.2vw, 0.9rem);
-    font-weight: 500;
-    color: #444;
-    margin: 0;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .about-divider {
-    height: 1px;
-    background: var(--section-divider-dark);
-    border: none;
-    /* Account for the text column's 1.4rem flex gap above the divider. */
-    margin: -0.4rem 0 0.3rem;
-  }
-
-  .about-bio {
-    /* TODO: fill in bio paragraph(s) */
-    font-size: clamp(0.88rem, 1.3vw, 1rem);
-    line-height: 1.8;
-    color: #777;
-    margin: 0;
-  }
-
-  .about-tags {
-    /* TODO: fill in keyword tags (languages, interests, etc.) */
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .about-tag {
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid #1e1e1e;
-    color: #444;
-  }
-
-  /* ── Right: photo ─────────────────────────────── */
-  .about-photo-col {
-    flex: 0 0 clamp(220px, 36%, 540px);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-
-  .aph-br {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border-style: solid;
-    border-color: #585858;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .aph-br-tl { top: -6px; left: -6px; border-width: 1.5px 0 0 1.5px; }
-  .aph-br-tr { top: -6px; right: -6px; border-width: 1.5px 1.5px 0 0; }
-  .aph-br-bl { bottom: -6px; left: -6px; border-width: 0 0 1.5px 1.5px; }
-  .aph-br-br { bottom: -6px; right: -6px; border-width: 0 1.5px 1.5px 0; }
-
-  .about-photo-frame {
-    flex: 1;
-    position: relative;
-    background: #111;
-    overflow: hidden;
-    min-height: 220px;
-  }
-
-  .about-photo-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.35);
-    pointer-events: none;
-  }
-
-  /* TODO: replace with <img src="..." alt="Bryan Zhang" /> */
-  .about-photo-frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  @media (min-width: 1101px) {
-    .about-photo-col {
-      margin-block: 2rem;
-    }
-  }
-
-  @media (max-width: 1100px) {
-    .about-inner {
-      flex-direction: column;
-      gap: 2rem;
-    }
-    .about-photo-col {
-      flex: 0 0 auto;
-      width: 100%;
-      height: clamp(220px, 40vw, 420px);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .about-section {
-      padding: calc(var(--nav-height) + 1.5rem) 1.5rem 2.5rem;
-      height: auto;
-      min-height: 100dvh;
-      align-items: flex-start;
-    }
-    .about-inner {
-      flex-direction: column;
-      gap: 2rem;
-    }
-    .about-photo-col {
-      flex: 0 0 auto;
-      width: 100%;
-      height: 220px;
-    }
-    .aph-br {
-      display: none;
-    }
-  }
-`;
+import { useEffect, useRef } from "react";
+import { headshot } from "../../data/featured";
+import { mountPortrait } from "./portrait";
+import "./About.css";
 
 export default function About() {
+  const portrait = useRef(null);
+  useEffect(() => mountPortrait(portrait.current), []);
+
   return (
-    <>
-      <style>{CSS}</style>
-      <section id="about" className="about-section" aria-label="About">
-        <div className="about-inner">
+    <section id="about" className="about-section" aria-labelledby="about-name">
+      <button
+        ref={portrait}
+        type="button"
+        className="about-portrait"
+        aria-label="Reveal Bryan Zhang’s photograph"
+        aria-pressed="false"
+      >
+        <canvas aria-hidden="true" />
+        <img className="portrait-shade" src={headshot} alt="" draggable="false" />
+        <img className="portrait-photo" src={headshot} alt="" draggable="false" />
+      </button>
 
-          {/* ── Left: text ───────────────────────────── */}
-          <div className="about-text-col">
-            {/* TODO: your name or a short headline */}
-            <h2 className="about-heading">Bryan Zhang</h2>
-
-            <hr className="about-divider" />
-
-            {/* TODO: 2–4 sentence bio */}
-            <p className="about-bio">Hi, I'm <span style={{color: "#e0d8cc"}}>Bryan</span>! Formerly an Aerospace Engineer, I now study <span style={{color: "#e0d8cc"}}>Electrical Engineering</span> with a minor in <span style={{color: "#e0d8cc"}}>Computer Science</span> at the <span style={{color: "#e0d8cc"}}>University of Illinois Urbana-Champaign. </span> 
-              I enjoy combining electronics, software, and mechanical design to create projects that are both innovative and impactful. 
-              Currently, I'm particularly passionate about <span style={{color: "#e0d8cc"}}>embedded, autonomy, robotics, and semiconductors. </span>
-              Some specific industries I'm currently interested in include <span style={{color: "#e0d8cc"}}>autonomous vehicles, aerospace, and defense.</span></p>
-            
-            <p className="about-bio">On campus, I've built and tested avionics equipment for an active roll-controlled rocket, designed a six-layer high speed dashboard PCB for an FSAE EV car, and worked extensively with a <span style={{color: "#e0d8cc"}}>Sequoia-backed startup</span> to help them build an end-to-end LLM pipeline demonstrator. Feel free to check out my <span style={{color: "#e0d8cc"}}>past experiences</span> and <span style={{color: "#e0d8cc"}}>projects</span> to learn more!
-            </p>
-
-            <div className="about-tags">
-              <span className="about-tag">ELECTRONICS</span>
-              <span className="about-tag">SOFTWARE</span>
-              <span className="about-tag">CAD</span>
-              <span className="about-tag">U.S. CITIZEN</span>
-            </div>
-          </div>
-
-          {/* ── Right: photo ─────────────────────────── */}
-          <div className="about-photo-col">
-            <span className="aph-br aph-br-tl" />
-            <span className="aph-br aph-br-tr" />
-            <span className="aph-br aph-br-bl" />
-            <span className="aph-br aph-br-br" />
-            <div className="about-photo-frame">
-              {<img src="/assets/about/portfolio_headshot.jpg" alt="Bryan Zhang" />}
-            </div>
-          </div>
-
-        </div>
-      </section>
-    </>
+      <div className="about-copy">
+        <h2 id="about-name" className="about-heading">
+          Bryan <span>Zhang</span>
+        </h2>
+        <p>
+          Hi! I'm Bryan and I study <strong>Electrical Engineering</strong> and <strong>Computer Science</strong> at UIUC.
+        </p>
+        <p>
+          As a member of <strong>Illini Electric Motorsports, CUBE Consulting</strong>, and a collaborator with the <strong>ACRL and SSL</strong> research groups, I combine electronics, software, and mechanical design to build high-impact products and solutions.
+        </p>
+        <p>
+          I'm interested in <strong>autonomy, robotics, PCB design, and semiconductors</strong>. If you'd like to reach out about any of these areas, whether just to chat or because you have an opportunity, I'd love to hear about it. Reach out through the links below!
+        </p>
+        <span className="about-citizenship">U.S. Citizen</span>
+      </div>
+    </section>
   );
 }

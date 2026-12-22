@@ -1,4 +1,4 @@
-import { clamp, motion, movePage, glideGallery, onGlide } from "../../scroll";
+import { clamp, motion, movePage, glideGallery, isJumping, onGlide } from "../../scroll";
 import { number as num } from "../../data/featured";
 import { glassPath } from "../glassPath";
 
@@ -26,7 +26,6 @@ export function mountGallery(gallery) {
     offset = 0,
     pinTop = 0,
     stops = [],
-    compact = false,
     stats = [],
     scheduled = 0,
     activeFill = 0,
@@ -71,7 +70,7 @@ export function mountGallery(gallery) {
       select(true);
       const item = stats[i];
       if (item && (item.left < offset || item.left + item.w > offset + view.clientWidth))
-        toOffset(item.left - (compact ? innerWidth * 0.06 : 19), true);
+        toOffset(item.left - stats[0].left, true);
     };
     b.onblur = () => select(false);
 
@@ -99,8 +98,8 @@ export function mountGallery(gallery) {
     scheduled = 0;
     const vw = view.clientWidth,
       inFrame = gallery.getBoundingClientRect().top < innerHeight * 0.79;
-    offset = clamp(compact ? view.scrollLeft : (scrollY - pinTop) / pace, 0, travel);
-    if (!compact) strip.style.transform = "translate3d(" + -offset + "px,0,0)";
+    offset = clamp((scrollY - pinTop) / pace, 0, travel);
+    strip.style.transform = "translate3d(" + -offset + "px,0,0)";
     const f = offset / (travel || 1);
     seek.value = Math.round(f * 1000);
     seek.style.setProperty("--progress", 100 * f + "%");
@@ -113,14 +112,17 @@ export function mountGallery(gallery) {
       Math.min((travel - offset) * 0.4, 48) +
       "px),transparent)";
     cards[2].style.setProperty("--aircraft-x", 49 - 13 * clamp((offset - stats[2].left + 60) / 200) + "%");
-    cards[2].style.setProperty("--avoid", (compact ? 0 : Math.max(0, offset - stats[2].left + 24)) + "px");
+    cards[2].style.setProperty(
+      "--avoid",
+      (narrow.matches ? 0 : Math.max(0, offset - stats[2].left + 24)) + "px",
+    );
     if (inFrame && !enterTime) enterTime = t;
     if (!inFrame && enterTime) {
       enterTime = 0;
       activeFill = 0;
     }
     if (inFrame) activeFill = motion.matches ? 1 : 1 - Math.pow(1 - clamp((t - enterTime) / 680), 3);
-    const fill = 0.127 * activeFill + f * 0.873;
+    const fill = travel ? 0.127 * activeFill + f * 0.873 : activeFill;
     pinned.style.setProperty("--fill", fill * 100 + "%");
     if (inFrame && activeFill < 1) queue();
     let leading = 1;
@@ -141,51 +143,40 @@ export function mountGallery(gallery) {
     if ($("pageNumber").textContent !== number) $("pageNumber").textContent = number;
   }
   function measure() {
-    compact = narrow.matches;
+    // While pinned, resizing a pane should preserve progress through the gallery.
+    const position = scrollY - pinTop;
+    const progress = travel && position >= -1 && position <= travel * pace + 1 ? offset / travel : null;
     const w = pinned.clientWidth,
       h = pinned.clientHeight,
-      area = view.clientWidth - 19;
-    const height = compact
-      ? Math.max(144, Math.min(h * 0.72, w * 1.46, h - 137))
-      : Math.max(190, Math.min(0.77 * h, area * 0.467, h - 105));
-    pinned.style.setProperty("--height", height + "px");
-    if (!compact) {
-      const first = Math.max(area * 0.335, height * 0.754),
-        feature = Math.max(area * 0.505, height * 1.155);
-      const third = Math.max(area * 0.231, height * 0.494);
-      pinned.style.setProperty("--first", first + "px");
-      pinned.style.setProperty("--feature", feature + "px");
-      pinned.style.setProperty("--third", third + "px");
+      height = strip.offsetHeight;
+    if (!narrow.matches) {
       // Size both vertical headings from the gallery, allowing the longer title to fit the viewport.
       home.style.setProperty("--section-label", "100px");
       const longest = Math.max(...Array.from(titles, (title) => title.offsetWidth));
       const label = Math.min((height * 100) / $("projectTitle").offsetWidth, (h * 94) / longest, w * 0.09);
       home.style.setProperty("--section-label", label + "px");
-      view.scrollLeft = 0;
-    } else strip.style.transform = "none";
+    }
     stats = cards.map((b) => ({ left: b.offsetLeft, w: b.offsetWidth }));
-    travel = Math.max(
-      0,
-      compact
-        ? view.scrollWidth - view.clientWidth
-        : strip.offsetWidth - view.clientWidth + Math.max(27, w * 0.038),
-    );
-    gallery.style.height = pinned.clientHeight + (compact ? 0 : travel * pace) + "px";
+    travel = Math.max(0, strip.offsetWidth - view.clientWidth);
+    seek.disabled = !travel;
+    gallery.style.height = h + travel * pace + "px";
     pinTop = gallery.getBoundingClientRect().top + scrollY - nav.offsetHeight;
-    stops = compact
-      ? [0, stats[2].left - stats[0].left, travel]
-      : [0, Math.min(stats[2].left - 19, travel * 0.59), travel];
+    // The bento has three groups. In a single row each project gets its own stop.
+    const bento = stats[0].left === stats[1].left;
+    stops = bento
+      ? [0, Math.min(stats[2].left - stats[0].left, travel * 0.59), travel]
+      : [...stats.map(({ left }) => left - stats[0].left).filter((x) => x < travel), travel];
+    if (progress !== null && !isJumping() && Math.abs(pinTop + progress * travel * pace - scrollY) > 1) {
+      toOffset(progress * travel, true);
+    }
     queue();
   }
   function toOffset(target, immediate = false) {
-    const pos = clamp(target, 0, travel),
-      behavior = immediate || motion.matches ? "instant" : "smooth";
-    if (compact) view.scrollTo({ left: pos, behavior });
-    else movePage(pinTop + pos * pace, immediate);
+    movePage(pinTop + clamp(target, 0, travel) * pace, immediate);
   }
-  function stepPage(d) {
+  function stepPage(d, from = offset) {
     const choices = d > 0 ? stops.slice() : stops.slice().reverse();
-    const target = choices.find((t) => d * (t - offset) > 3);
+    const target = choices.find((t) => d * (t - from) > 3);
     if (target !== undefined) toOffset(target);
   }
 
@@ -198,12 +189,46 @@ export function mountGallery(gallery) {
       stepPage(e.key === "ArrowLeft" ? -1 : 1);
     }
   });
+  // Vertical gestures stay native. Capture only a deliberate sideways swipe
+  // so releasing over a card doesn't accidentally open its project page.
+  let swipe;
+  listen(view, "pointerdown", (e) => {
+    swipe =
+      e.isPrimary && e.pointerType === "touch"
+        ? { x: e.clientX, y: e.clientY, start: offset, dragging: false }
+        : null;
+  });
+  listen(view, "pointermove", (e) => {
+    if (!swipe || e.pointerType !== "touch") return;
+    const dx = swipe.x - e.clientX;
+    if (!swipe.dragging) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(dx) < Math.abs(swipe.y - e.clientY)) {
+        swipe = null;
+        return;
+      }
+      view.setPointerCapture(e.pointerId);
+      swipe.dragging = true;
+    }
+    toOffset(swipe.start + dx, true);
+  });
+  listen(view, "pointerup", (e) => {
+    if (swipe?.dragging) {
+      const dx = swipe.x - e.clientX;
+      if (Math.abs(dx) > 32) stepPage(Math.sign(dx), swipe.start);
+      else toOffset(swipe.start);
+    }
+    swipe = null;
+  });
+  listen(view, "pointercancel", () => {
+    swipe = null;
+  });
   listen(
     view,
     "wheel",
     (e) => {
       const delta = e.shiftKey ? e.deltaY || e.deltaX : e.deltaX;
-      if (compact || e.ctrlKey || !delta || (!e.shiftKey && Math.abs(delta) < Math.abs(e.deltaY))) return;
+      if (e.ctrlKey || !delta || (!e.shiftKey && Math.abs(delta) < Math.abs(e.deltaY))) return;
       if (scrollY < pinTop - 1 || scrollY > pinTop + travel * pace + 1) return;
       e.preventDefault();
       glideGallery(delta, pinTop, pinTop + travel * pace);
@@ -211,15 +236,15 @@ export function mountGallery(gallery) {
     { passive: false },
   );
   listen(window, "scroll", scrolled, { passive: true });
-  listen(view, "scroll", scrolled, { passive: true });
   listen(motion, "change", queue);
   const unsubscribe = onGlide(() => {
-    if (compact || offset === clamp((scrollY - pinTop) / pace, 0, travel)) return;
+    if (offset === clamp((scrollY - pinTop) / pace, 0, travel)) return;
     cancelAnimationFrame(scheduled);
     paintGallery(performance.now());
   });
   const observer = new ResizeObserver(measure);
   observer.observe(pinned);
+  observer.observe(strip);
   document.fonts.ready.then(() => {
     if (!controller.signal.aborted) measure();
   });

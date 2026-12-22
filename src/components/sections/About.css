@@ -1,0 +1,193 @@
+.about-section {
+  --portrait-ink: #e9e2d7;
+  height: auto;
+  min-height: calc(100svh - var(--nav-height));
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  isolation: isolate;
+  color: var(--portrait-ink);
+}
+
+.about-portrait {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 56%;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #050505;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  mask-image: linear-gradient(90deg, #000 57%, #000000f5 64%, #0009 78%, #0002 91%, transparent);
+}
+.about-portrait:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -4px;
+}
+.about-portrait canvas,
+.about-portrait img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.about-portrait canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.about-portrait img {
+  /* The 728 × 970 headshot is framed around the eyes at (360, 445). */
+  --face-x: 49.45%;
+  --face-y: 45.88%;
+  top: 42%;
+  left: 47%;
+  width: max(105.66cqw, 81.16cqh);
+  height: auto;
+  transform: translate(calc(-1 * var(--face-x)), calc(-1 * var(--face-y)));
+}
+.portrait-shade {
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  filter: grayscale(1) contrast(1.22) brightness(1.57);
+}
+.portrait-photo {
+  filter: saturate(0.88);
+  opacity: 0;
+  transition: opacity 270ms ease-out;
+  mask-image: radial-gradient(
+    circle min(35cqw, 35cqh) at var(--x, var(--face-x)) var(--y, var(--face-y)),
+    #000 41%,
+    #000000f5 49%,
+    #000000d1 58%,
+    #0000007d 71%,
+    #00000029 84%,
+    transparent
+  );
+}
+.about-portrait:disabled .portrait-photo {
+  opacity: 1;
+  mask-image: none;
+}
+.about-portrait[data-ready]:is([data-hover], [aria-pressed="true"]) .portrait-photo {
+  opacity: 1;
+  transition-duration: 180ms;
+}
+
+.about-copy {
+  position: relative;
+  grid-column: 2;
+  padding-block: clamp(32px, 6svh, 88px);
+  padding-right: 5.5vw;
+}
+.about-heading {
+  margin: 0 0 clamp(24px, 3.3vw, 64px);
+}
+.about-heading span {
+  display: block;
+  white-space: nowrap;
+}
+.about-heading span::after {
+  content: "";
+  display: inline-block;
+  margin-left: 0.07em;
+  width: 0.39em;
+  height: 0.082em;
+  background: var(--accent);
+}
+.about-citizenship {
+  display: block;
+  width: fit-content;
+  margin-top: clamp(20px, 2vw, 36px);
+  padding: 0.4em 0.75em;
+  border: 1px solid #46423c;
+  color: var(--ivory);
+  font: 400 clamp(11px, 0.85vw, 13px) / 1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about-copy p {
+  max-width: 61ch;
+  margin: 0;
+  color: #bfbab1;
+  font-size: clamp(13.5px, 1.05vw, 16px);
+  line-height: 1.63;
+  text-wrap: pretty;
+}
+.about-copy p + p {
+  margin-top: 1.1em;
+}
+.about-copy strong {
+  font-weight: 500;
+  color: var(--portrait-ink);
+}
+
+@media (max-width: 800px) and (height > 530px), (max-aspect-ratio: 10/11) {
+  .about-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about-portrait {
+    --stacked: 1;
+    position: relative;
+    flex: 1 0 auto;
+    width: 100%;
+    height: min(100vw, 52svh);
+    max-height: min(119vw, 63svh);
+    mask-image: linear-gradient(#000 62%, #000c 76%, #0003 91%, transparent);
+  }
+  .about-portrait img {
+    left: 50%;
+    width: max(102.39cqw, 81.16cqh);
+  }
+  .about-copy {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: -5vw;
+    padding: 0 6vw 9vw;
+  }
+  .about-heading {
+    margin: 0 -4vw 5vw;
+    text-align: center;
+  }
+  .about-citizenship {
+    margin-inline: auto;
+  }
+  .about-heading span {
+    display: inline;
+  }
+  .about-copy p {
+    margin-inline: auto;
+    font-size: clamp(13.5px, 3.4vw, 15px);
+    line-height: 1.58;
+  }
+}
+@media (max-width: 355px) {
+  .about-heading span::after {
+    display: none;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .about-copy {
+    padding: 24px 4vw 24px 0;
+  }
+  .about-heading {
+    margin-bottom: 16px;
+  }
+  .about-citizenship {
+    margin-top: 14px;
+  }
+  .about-copy p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait .portrait-photo {
+    transition: none;
+  }
+}

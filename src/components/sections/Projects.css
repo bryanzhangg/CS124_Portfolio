@@ -4,14 +4,16 @@
     sans-serif;
   color: var(--ivory);
   position: relative;
-  --space: clamp(14px, 1.6vw, 30px);
   --title-background: var(--projects-background);
   --title-outline: #d6cdbc;
   --title-fill: var(--accent);
   background: var(--title-background);
 }
 #pinned {
-  height: calc(100svh - var(--nav-height));
+  --stage-height: calc(100svh - var(--nav-height));
+  height: var(--stage-height);
+  padding-block: clamp(10px, 3svh, 36px);
+  container-type: inline-size;
   width: 100%;
   position: sticky;
   top: var(--nav-height);
@@ -21,9 +23,9 @@
   overflow: hidden;
 }
 .display {
-  height: var(--height);
+  height: min(calc(var(--stage-height) * 0.77), calc((100cqw - var(--gutter)) * 0.467));
   display: flex;
-  flex: none;
+  min-height: 0;
   position: relative;
 }
 #projectTitle span {
@@ -33,26 +35,31 @@
   position: relative;
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  container: gallery / size;
   align-self: center;
   overflow: clip;
   height: calc(100% + 52px);
+  padding-block: 26px;
   margin-left: -19px;
   outline-offset: -3px;
   touch-action: pan-y pinch-zoom;
 }
 #strip {
-  padding: 26px 0 26px 19px;
+  padding-inline: 19px max(27px, 3.8vw);
   display: grid;
-  grid-template-columns: var(--first) var(--feature) var(--third) var(--third);
+  /* Scale the entire bento from the height left after the title and controls. */
+  grid-template-columns: 75.4cqh 115.5cqh repeat(2, 49.4cqh);
   grid-template-rows: repeat(2, 1fr);
   grid-auto-flow: column;
-  gap: var(--space);
+  gap: 4cqh;
   height: 100%;
   width: max-content;
   will-change: transform;
 }
 .project {
   position: relative;
+  container-type: size;
   min-height: 0;
   isolation: isolate;
   min-width: 0;
@@ -176,36 +183,36 @@
 .project:nth-child(3) .glass:after {
   background: linear-gradient(to top, #060606eb, transparent 29%);
 }
-@media (min-width: 801px) and (min-aspect-ratio: 10/11) {
-  .project .art.plane {
-    background: #19202b;
-  }
-  .project .art.plane img {
-    height: 88%;
-    mask-image: linear-gradient(black 77%, transparent);
-    object-position: var(--aircraft-x, 49%) center;
-  }
+.project .art.plane {
+  background: #19202b;
+}
+.project .art.plane img {
+  height: 88%;
+  mask-image: linear-gradient(black 77%, transparent);
+  object-position: var(--aircraft-x, 49%) center;
 }
 .card-caption {
   position: absolute;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  bottom: clamp(18px, 1.8vw, 42px);
-  left: clamp(19px, 2vw, 45px);
-  right: 19px;
+  gap: clamp(2px, 1.8cqh, 5px);
+  bottom: clamp(9px, 9cqh, 42px);
+  left: clamp(10px, 10cqh, 45px);
+  right: clamp(10px, 7cqh, 19px);
   z-index: 2;
   line-height: 1.15;
   text-transform: uppercase;
   pointer-events: none;
 }
 .project:nth-child(3) .card-caption {
-  transform: translateX(var(--avoid, 0px));
+  bottom: clamp(12px, 4.5cqh, 42px);
+  left: clamp(14px, 5cqh, 45px);
+  transform: translateX(min(var(--avoid, 0px), 30cqw));
 }
 
 .card-caption small {
   color: #ddd7cd;
-  font: 400 clamp(10px, 0.79vw, 14px) / 1.35 var(--mono);
+  font: 400 clamp(9px, 4cqh, 14px) / 1.35 var(--mono);
   letter-spacing: 0.095em;
 }
 .card-caption small b {
@@ -214,7 +221,7 @@
   font-weight: 400;
 }
 .card-caption strong {
-  font: 600 clamp(15px, 1.53vw, 34px) / 1.15 var(--font-title);
+  font: 600 clamp(12px, 7.75cqh, 34px) / 1.15 var(--font-title);
   letter-spacing: -0.012em;
   color: #f0ece4;
 }
@@ -232,8 +239,11 @@
     opacity 0.24s 0.09s;
   color: var(--accent);
 }
+.project:nth-child(3) .card-caption small {
+  font-size: clamp(9px, 1.93cqh, 14px);
+}
 .project:nth-child(3) .card-caption strong {
-  font-size: clamp(21px, 2.42vw, 52px);
+  font-size: clamp(16px, 5.9cqh, 52px);
 }
 .corners {
   position: absolute;
@@ -279,6 +289,7 @@
 .transport {
   display: flex;
   align-items: center;
+  flex: none;
   height: 46px;
   gap: 18px;
   padding: 0 clamp(22px, 3.7vw, 78px) 0 var(--gutter);
@@ -349,96 +360,28 @@
   color: var(--accent);
 }
 @media (max-width: 800px), (max-aspect-ratio: 10/11) {
-  #pinned {
-    justify-content: center;
-  }
   .display {
     flex-direction: column;
     height: auto;
   }
   #viewport {
-    height: calc(var(--height) + 34px);
+    /* Fit the largest card between the two gutters on portrait screens. */
+    height: calc((100cqw - 2 * var(--gutter)) / 1.155 + 34px);
+    padding-block: 17px;
     width: 100%;
-    flex: none;
+    flex: 0 1 auto;
     margin-left: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    touch-action: pan-x pan-y pinch-zoom;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: var(--gutter);
   }
   #strip {
-    padding: 17px var(--gutter);
-    grid-template-columns: repeat(3, 83vw);
-    gap: 16px;
+    padding-inline: var(--gutter);
   }
-  #strip .project {
-    grid-row: auto;
-    grid-column: auto;
-  }
-  #strip .project.on {
-    transform: none;
-  }
-  #strip .glass {
-    transition:
-      filter 0.22s,
-      scale 0.24s var(--curve);
-  }
-  #strip .project.on .glass {
-    scale: 1.012;
-  }
-  #strip .project:nth-child(odd) {
-    scroll-snap-align: start;
-  }
-  #strip .project .card-caption strong {
-    font-size: clamp(16px, 4.6vw, 26px);
-  }
-  .project:nth-child(3) .glass:after {
-    background: linear-gradient(to top, #030303eb, transparent 50%);
-  }
-  .project .art.avionics img {
-    height: 84%;
-    top: 0;
-    object-fit: contain;
-    background: linear-gradient(#050505, #404040);
-    mask-image: linear-gradient(black 80%, transparent);
-  }
-  .project .art.dash img {
-    width: 100%;
-    left: 0;
-    top: 0;
-    height: 85%;
-    object-fit: contain;
-    background: linear-gradient(#070707, #505050);
-    mask-image: linear-gradient(black 79%, transparent 100%);
-  }
-  .project .art.sensor img {
-    width: 112%;
-    left: -6%;
-    object-fit: contain;
-    mask-image: linear-gradient(transparent, black 20%, black 86%, transparent);
-    height: 100%;
-    top: -11%;
-  }
-  .project .art.wagerly img {
-    object-fit: contain;
-    width: 130%;
-    left: -15%;
-  }
-  .card-caption {
-    left: 20px;
-    bottom: 18px;
-    gap: 4px;
-  }
-
   .card-caption i {
     right: 0;
     opacity: 0.88;
     transform: none;
   }
   .transport {
-    padding-inline: 6vw;
+    padding-inline: var(--gutter);
     margin-top: 1svh;
     gap: 12px;
   }
@@ -447,33 +390,92 @@
     gap: 4px;
   }
 }
+@media (max-aspect-ratio: 2/3) {
+  #viewport {
+    height: calc((100cqw - 2 * var(--gutter)) / 0.754 + 34px);
+  }
+  /* Share the middle column in proportion to the two cards' original heights. */
+  #strip {
+    grid-template-columns: 75.4cqh 72.04cqh 49.4cqh;
+  }
+  .project:nth-child(3) {
+    height: 62.37%;
+  }
+  .project:nth-child(4) {
+    grid-area: 1 / 2 / 3;
+    height: 33.63%;
+    align-self: end;
+  }
+}
 @media (max-width: 360px) {
   .transport {
     gap: 7px;
   }
 }
-@media (max-width: 800px) and (max-height: 640px) {
-  .project .art.dash img {
-    height: 77%;
+@media (max-height: 530px) {
+  .transport {
+    margin-top: 6px;
+  }
+  #pinned {
+    padding-block: 10px;
   }
 }
-@media (max-height: 530px) {
-  .project .glass:after {
-    background: linear-gradient(to top, #050505 0%, #050505d9 26%, transparent 60%);
-  }
-  .card-caption {
-    bottom: 10px;
-    left: 15px;
-    gap: 2px;
-  }
 
-  .card-caption strong,
-  #strip .project .card-caption strong {
-    font-size: 14px;
+/* On wide monitors, give the panoramic card its own full-height column. */
+@container gallery (aspect-ratio > 3 / 1) {
+  #strip {
+    grid-template-columns: 75.4cqh 115.5cqh 214.17cqh 49.4cqh;
   }
-  .transport {
-    height: 34px;
-    margin-top: 6px;
+  .project:nth-child(4) {
+    grid-area: 1 / 3 / 3;
+  }
+}
+/* Only flatten the grid when two rows would make the captions too small
+   or the full four-column layout would fit without scrolling. */
+@container gallery ((height < 230px) and (aspect-ratio > 2.4 / 1)) or (aspect-ratio > 4.6 / 1) {
+  #strip {
+    grid-template-columns: 157.08cqh 157.08cqh 115.5cqh 214.17cqh repeat(2, 102.92cqh);
+    grid-template-rows: 1fr;
+  }
+  #strip .project {
+    grid-area: auto;
+    height: auto;
+    align-self: stretch;
+  }
+  #strip .card-caption {
+    transform: none;
+  }
+}
+@container (height < 175px) {
+  .project .glass:after {
+    background: linear-gradient(to top, #050505, #050505de 18%, transparent 58%);
+  }
+  .card-caption small {
+    letter-spacing: 0.04em;
+  }
+  .project:nth-child(3) .card-caption {
+    inset: auto 8px 8px;
+  }
+  .project:nth-child(3) .card-caption strong {
+    font-size: clamp(10px, 8.2cqh, 14px);
+  }
+  .project:nth-child(3) .glass:after {
+    background: linear-gradient(to top, #050505, #050505df 26%, transparent 65%);
+  }
+}
+@container (width < 160px) {
+  .card-caption {
+    inset: auto 7px 7px;
+  }
+  .project .card-caption small {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .card-caption strong {
+    font-size: 10px;
+  }
+  .card-caption i {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

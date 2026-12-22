@@ -14,9 +14,13 @@ and contact links in a condensed layout.
 The PCB and gallery use the short names and artwork in `src/data/featured.js`.
 The current board has six project pads and four experience pads. Run
 `node --test tests/pcb.test.mjs` to check the marker locations, pad endpoints
-and trace clearance in both orientations. The desktop gallery's `pace` in
+and trace clearance in both orientations. The gallery's `pace` in
 `src/components/sections/gallery.js` sets the vertical scroll distance per
-pixel of sideways travel.
+pixel of sideways travel at every screen size. In `Projects.css`, the grid
+uses the space left below the title and above the controls to scale its tiles.
+Tall screens stack the aircraft and avionics cards. Wide screens give the
+avionics card a full column. Very short or exceptionally wide windows use a
+single row with the same tile proportions.
 
 Experience uses the order in `src/data/experience.js`. Each role gets an equal
 share of the pinned scroll distance. The rows, page numbers and scroll length
