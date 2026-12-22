@@ -151,7 +151,7 @@ export default function Board({ onReady, loading }) {
                 {group === 0 ? (
                   <ProjectArt project={project} />
                 ) : group === 1 ? (
-                  <img className={"company l" + index} src={role.logo} alt="" />
+                  <img className="company" data-role={role.id} src={role.logo} alt="" />
                 ) : group === 2 ? (
                   <img className="face" src={headshot} alt="Bryan Zhang" />
                 ) : (

@@ -227,7 +227,7 @@
   object-fit: contain;
   padding: 4%;
 }
-#picture .company.l0 {
+#picture .company[data-role="incoming-experience"] {
   width: 100%;
   height: 100%;
   top: 0;
@@ -235,10 +235,10 @@
   padding: 5% 12% 29%;
   background: #ed1c24;
 }
-#picture:has(.l1) {
+#picture:has([data-role="experience-1"]) {
   background: #f5f3ef;
 }
-#picture:has(.l3) {
+#picture:has([data-role="experience-3"]) {
   background: black;
 }
 #picture .face {

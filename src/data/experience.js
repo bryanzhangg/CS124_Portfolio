@@ -1,4 +1,4 @@
-// Display order is shared by the scroll-through section, PCB previews and TLDR.
+// Newest start date first. Display order is shared by the scroll-through section, PCB previews and TLDR.
 // Keep logos in public/assets/experience/ and update status as roles change.
 const experience = [
   {
@@ -25,6 +25,19 @@ const experience = [
     tags: ["Altium Designer", "WSL/Linux", "STM32", "RTOS"],
   },
   {
+    id: "experience-3",
+    status: "current",
+    period: "Feb. 2026 — Present",
+    location: "Urbana-Champaign, IL",
+    role: "Technical Consultant",
+    organization: "CUBE Consulting",
+    summary: "Built an LLM pipeline for a Sequoia-backed startup and supported growth and quality assurance for a YC P25 startup.",
+    logo: "/assets/experience/cubelogo.jpg",
+    description: "Working with tech startups on product development and growth.",
+    highlights: ["Built an end-to-end LLM pipeline for a Sequoia-backed startup", "Facilitating growth and QA for a YC P25 startup"],
+    tags: ["FastAPI", "Gemini API", "REST API"],
+  },
+  {
     id: "experience-2",
     status: "past",
     period: "Aug. 2025 — Aug. 2026",
@@ -37,19 +50,6 @@ const experience = [
     highlights: ["Co-developed an embedded driver for a Triple Modular Redundant BMP390 barometer architecture through SPI and STM32", "Designed the avionics bay, owning the battery bay, constrainer, and TeleMega enclosure. Flight validated to 9 g axial acceleration"],
     tags: ["KiCAD", "Siemens NX", "STM32", "CLion", "Soldering"],
   },
-  {
-    id: "experience-3",
-    status: "current",
-    period: "Feb. 2026 — Present",
-    location: "Urbana-Champaign, IL",
-    role: "Technical Consultant",
-    organization: "CUBE Consulting",
-    summary: "Built an LLM pipeline for a Sequoia-backed startup and supported growth and quality assurance for a YC P25 startup.",
-    logo: "/assets/experience/cubelogo.jpg",
-    description: "Working with tech startups on product development and growth.",
-    highlights: ["Built an end-to-end LLM pipeline for a Sequoia-backed startup", "Facilitating growth and QA for a YC P25 startup"],
-    tags: ["FastAPI", "Gemini API", "REST API"]
-  }
 ];
 
 export default experience;
