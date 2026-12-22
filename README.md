@@ -18,6 +18,12 @@ and trace clearance in both orientations. The desktop gallery's `pace` in
 `src/components/sections/gallery.js` sets the vertical scroll distance per
 pixel of sideways travel.
 
+Experience uses the order in `src/data/experience.js`. Each role gets an equal
+share of the pinned scroll distance. The rows, page numbers and scroll length
+all follow the number of displayed entries. Adjust `--role-distance` in
+`src/components/sections/Experience.css` to change the pace. The full-height
+desktop sheet shares Contact’s top-right cut. Mobile sheets have square corners.
+
 ## Project pages
 
 Every project uses `/projects/:slug`. Shared metadata and homepage ordering live in

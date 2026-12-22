@@ -1,103 +1,117 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import experience from "../../data/experience";
-import ExpandableContent from "../ExpandableContent";
+import { number } from "../../data/featured";
+import { clamp, movePage } from "../../scroll";
+import SectionTitle from "./SectionTitle";
 import "./Experience.css";
 
-const visibleExperience = experience.filter(entry => entry.status !== "past");
-const pastExperience = experience.filter(entry => entry.status === "past");
+function ExperienceSheet({ entry, index, count, selected }) {
+  const { id, organization, logo, period, location, description, highlights = [], status } = entry;
+  return (
+    <article
+      className="experience-sheet"
+      id={`sheet-${id}`}
+      aria-labelledby={`role-${id}`}
+      hidden={!selected}
+    >
+      <div className="sheet-content">
+        <header className="sheet-header">
+          {logo && <img className="sheet-logo" src={logo} alt={organization} />}
+          <div className="sheet-meta">
+            <span>{period}</span>
+            <span>{location}</span>
+          </div>
+        </header>
+        <ul className="sheet-description">
+          {description && <li>{description}</li>}
+          {highlights.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <footer className="sheet-footer">
+          <span>{status}</span>
+          <span>
+            {number(index + 1)} / {number(count)}
+          </span>
+        </footer>
+      </div>
+    </article>
+  );
+}
 
 export default function Experience() {
-  const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef(null);
+  const stageRef = useRef(null);
+  const range = useRef({ start: 0, travel: 1 });
+  const [active, setActive] = useState(0);
+  const count = experience.length;
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const headings = section.querySelectorAll(".experience-role-heading");
-    function alignLogos() {
-      headings.forEach(heading => {
-        if (!heading.offsetHeight) return;
-        const entry = heading.closest(".experience-entry");
-        const size = Math.max(54, heading.offsetHeight - 14);
-        entry.style.setProperty("--entry-logo-size", `${size}px`);
-        entry.style.setProperty("--entry-logo-top", `${heading.getBoundingClientRect().top - entry.getBoundingClientRect().top + (heading.offsetHeight - size) / 2}px`);
-      });
-      const firstEntry = section.querySelector(".experience-entry");
-      if (firstEntry) {
-        const logoTop = parseFloat(firstEntry.style.getPropertyValue("--entry-logo-top")) || 0;
-        section.style.setProperty("--timeline-start", `${logoTop}px`);
-      }
-      const visibleHeadings = Array.from(headings).filter(heading => heading.offsetHeight && !heading.closest('[inert]'));
-      const last = visibleHeadings.at(-1);
-      section.style.setProperty("--timeline-control-size", `${Math.max(54, (last?.offsetHeight || 64) - 14)}px`);
+    const stage = stageRef.current;
+    let lastProgress;
+    function update() {
+      const { start, travel } = range.current;
+      const progress = clamp((window.scrollY - start) / travel);
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      stage.style.setProperty("--fill", progress * 100 + "%");
+      setActive(Math.min(count - 1, Math.floor(progress * count)));
     }
-    const observer = new ResizeObserver(alignLogos);
-    headings.forEach(heading => observer.observe(heading));
+    function measure() {
+      range.current = {
+        start: section.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top),
+        travel: Math.max(1, section.offsetHeight - stage.offsetHeight),
+      };
+      update();
+    }
+    const observer = new ResizeObserver(measure);
     observer.observe(section);
-    alignLogos();
-    return () => observer.disconnect();
-  }, [expanded]);
-  const renderEntry = ({ id, period, role, organization, logo, description, highlights = [] }, index) => (
-    <li key={id} className="experience-entry">
-      <div className="experience-date">
-        <span className="experience-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-        <span>{period}</span>
-      </div>
-      <span className="experience-node" aria-hidden="true">
-        {logo && <img src={logo} alt="" loading="lazy" />}
-      </span>
-      <article className="experience-card">
-        <span className="experience-corner experience-corner-tr" aria-hidden="true" />
-        <span className="experience-corner experience-corner-bl" aria-hidden="true" />
-        <div className="experience-role-heading">
-          <span className="experience-organization">{organization}</span>
-          <h3>{role}</h3>
-        </div>
-        {description && <p className="experience-description">{description}</p>}
-        {highlights.length > 0 && (
-          <ul className="experience-highlights">
-            {highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
-          </ul>
-        )}
-      </article>
-    </li>
-  );
+    observer.observe(stage);
+    // The horizontal gallery changes the start of this section as its cards resize.
+    observer.observe(section.parentElement);
+    window.addEventListener("scroll", update, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
+  }, [count]);
+
+  function select(index) {
+    const { start, travel } = range.current;
+    // Land at the center of the chosen interval, without flashing intervening roles.
+    movePage(start + ((index + 0.5) / count) * travel, true);
+  }
 
   return (
-    <section id="experience" className="experience-section" aria-labelledby="experience-title" ref={sectionRef}>
-      <div className="experience-header">
-
-        <h2 id="experience-title">EXPERIENCE</h2>
-        <hr className="experience-divider" />
+    <section
+      id="experience"
+      ref={sectionRef}
+      aria-labelledby="experience-title"
+      style={{ "--role-count": count }}
+    >
+      <div className="experience-stage" ref={stageRef}>
+        <SectionTitle id="experience-title">Experience</SectionTitle>
+        <div className="experience-records">
+          {experience.map((entry, index) => (
+            <Fragment key={entry.id}>
+              <button
+                type="button"
+                className="experience-card"
+                id={`role-${entry.id}`}
+                aria-expanded={active === index}
+                aria-controls={`sheet-${entry.id}`}
+                onClick={() => select(index)}
+              >
+                <span className="experience-organization">{entry.organization}</span>
+                <span className="experience-role">{entry.role}</span>
+              </button>
+              <ExperienceSheet entry={entry} index={index} count={count} selected={active === index} />
+            </Fragment>
+          ))}
+        </div>
       </div>
-
-      <ol className="experience-timeline" id="experience-timeline">
-        {visibleExperience.map(renderEntry)}
-        {pastExperience.length > 0 && (
-          <li className="experience-more-entry">
-            <ExpandableContent expanded={expanded} id="experience-extra">
-              <ol className="experience-extra-list" start={visibleExperience.length + 1}>
-                {pastExperience.map((entry, index) => renderEntry(entry, index + visibleExperience.length))}
-              </ol>
-            </ExpandableContent>
-          </li>
-        )}
-        {pastExperience.length > 0 && (
-          <li className={`experience-expand-entry${expanded ? " is-expanded" : ""}`}>
-            <button
-              className="experience-expand"
-              aria-label={expanded ? "Hide past roles" : "Show past roles"}
-              title={expanded ? "Show less" : "Show more"}
-              aria-expanded={expanded}
-              aria-controls="experience-extra"
-              onClick={() => setExpanded(value => !value)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d={expanded ? "M12 20V4m-6 6 6-6 6 6" : "M12 4v16m-6-6 6 6 6-6"} />
-              </svg>
-            </button>
-          </li>
-        )}
-      </ol>
     </section>
   );
 }

@@ -5,7 +5,10 @@
   color: var(--ivory);
   position: relative;
   --space: clamp(14px, 1.6vw, 30px);
-  background: #050505;
+  --title-background: var(--projects-background);
+  --title-outline: #d6cdbc;
+  --title-fill: var(--accent);
+  background: var(--title-background);
 }
 #pinned {
   height: calc(100svh - var(--nav-height));
@@ -16,7 +19,6 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  --gutter: clamp(100px, 11vw, 210px);
 }
 .display {
   height: var(--height);
@@ -24,32 +26,7 @@
   flex: none;
   position: relative;
 }
-.title-rail {
-  display: grid;
-  place-items: center;
-  width: var(--gutter);
-  flex: none;
-  position: relative;
-  z-index: 3;
-  pointer-events: none;
-}
-#projectTitle {
-  position: absolute;
-  white-space: nowrap;
-  transform: rotate(-90deg);
-  font: 700 var(--label, 80px) / 1 var(--font-title);
-  letter-spacing: 0.002em;
-  color: transparent;
-  -webkit-text-stroke: 1.2px #d6cdbc;
-  margin: 0;
-  text-transform: uppercase;
-}
 #projectTitle span {
-  position: absolute;
-  inset: 0;
-  color: var(--accent);
-  -webkit-text-stroke: 1.2px var(--accent);
-  clip-path: inset(-3px calc(100% - var(--fill, 0%)) -4px -3px);
   filter: drop-shadow(0 0 8px #ffac3829);
 }
 #viewport {
@@ -373,26 +350,11 @@
 }
 @media (max-width: 800px), (max-aspect-ratio: 10/11) {
   #pinned {
-    --gutter: 6vw;
     justify-content: center;
   }
   .display {
     flex-direction: column;
     height: auto;
-  }
-  .title-rail {
-    height: auto;
-    display: block;
-    width: 100%;
-    padding-left: var(--gutter);
-    margin-bottom: 3svh;
-  }
-  #projectTitle {
-    display: inline-block;
-    position: relative;
-    transform: none;
-    font-size: clamp(32px, 9.6vw, 72px);
-    -webkit-text-stroke-width: 1px;
   }
   #viewport {
     height: calc(var(--height) + 34px);
@@ -508,12 +470,6 @@
   .card-caption strong,
   #strip .project .card-caption strong {
     font-size: 14px;
-  }
-  .title-rail {
-    margin-bottom: 0;
-  }
-  #projectTitle {
-    font-size: clamp(21px, 6svh, 34px);
   }
   .transport {
     height: 34px;

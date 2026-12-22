@@ -1,4 +1,6 @@
 .portfolio-home {
+  --section-cut: clamp(32px, 6vw, 88px);
+  --projects-background: #050505;
   padding-top: var(--nav-height);
 }
 .screen-reader-only {

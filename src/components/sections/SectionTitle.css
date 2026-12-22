@@ -1,0 +1,61 @@
+.portfolio-home {
+  --gutter: clamp(100px, 11vw, 210px);
+}
+.title-rail {
+  display: grid;
+  place-items: center;
+  width: var(--gutter);
+  flex: none;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.section-title {
+  position: absolute;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  font: 700 var(--section-label, 80px) / 1 var(--font-title);
+  letter-spacing: 0.002em;
+  /* Cover the internal seam where Orbitron's R leg overlaps its bowl. */
+  paint-order: stroke fill;
+  color: var(--title-background);
+  -webkit-text-stroke: 2.4px var(--title-outline);
+  margin: 0;
+  text-transform: uppercase;
+}
+.section-title span {
+  position: absolute;
+  inset: 0;
+  color: var(--title-fill);
+  -webkit-text-stroke-color: currentColor;
+  clip-path: inset(-3px calc(100% - var(--fill, 0%)) -4px -3px);
+}
+@media (max-width: 800px), (max-aspect-ratio: 10/11) {
+  .portfolio-home {
+    --gutter: 6vw;
+  }
+  .title-rail {
+    height: auto;
+    display: block;
+    width: 100%;
+    padding-left: var(--gutter);
+    margin-bottom: 3svh;
+    line-height: 1;
+  }
+  .section-title {
+    display: inline-block;
+    position: relative;
+    transform: none;
+    font-size: clamp(32px, 9.6vw, 72px);
+    letter-spacing: 1px;
+    -webkit-text-stroke-width: min(2px, 0.06em);
+  }
+}
+@media (max-height: 530px) {
+  .title-rail {
+    margin-bottom: 0;
+  }
+  .section-title {
+    font-size: clamp(21px, 6svh, 34px);
+  }
+}

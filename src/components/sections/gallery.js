@@ -8,6 +8,8 @@ const pace = 1.45;
 export function mountGallery(gallery) {
   const $ = (id) => gallery.querySelector("#" + id);
   const nav = document.querySelector(".site-nav");
+  const home = gallery.closest(".portfolio-home");
+  const titles = home.querySelectorAll(".section-title");
   const strip = $("strip"),
     pinned = $("pinned"),
     view = $("viewport");
@@ -154,9 +156,11 @@ export function mountGallery(gallery) {
       pinned.style.setProperty("--first", first + "px");
       pinned.style.setProperty("--feature", feature + "px");
       pinned.style.setProperty("--third", third + "px");
-      const title = $("projectTitle");
-      pinned.style.setProperty("--label", "100px");
-      pinned.style.setProperty("--label", Math.min((height * 100) / title.offsetWidth, w * 0.09) + "px");
+      // Size both vertical headings from the gallery, allowing the longer title to fit the viewport.
+      home.style.setProperty("--section-label", "100px");
+      const longest = Math.max(...Array.from(titles, (title) => title.offsetWidth));
+      const label = Math.min((height * 100) / $("projectTitle").offsetWidth, (h * 94) / longest, w * 0.09);
+      home.style.setProperty("--section-label", label + "px");
       view.scrollLeft = 0;
     } else strip.style.transform = "none";
     stats = cards.map((b) => ({ left: b.offsetLeft, w: b.offsetWidth }));

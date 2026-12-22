@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { featured, number } from "../../data/featured";
 import { glassPath } from "../glassPath";
 import ProjectArt from "../ProjectArt";
+import SectionTitle from "./SectionTitle";
 import { mountGallery } from "./gallery";
 import "./Projects.css";
 
@@ -29,11 +30,7 @@ export default function Projects() {
     <div id="projects" ref={gallery} aria-labelledby="projectTitle" role="region">
       <div id="pinned">
         <div className="display">
-          <div className="title-rail">
-            <h2 id="projectTitle">
-              Projects<span aria-hidden="true">Projects</span>
-            </h2>
-          </div>
+          <SectionTitle id="projectTitle">Projects</SectionTitle>
           <div
             id="viewport"
             tabIndex={0}

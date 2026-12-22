@@ -25,7 +25,6 @@ const CSS = `
   }
 
   #contact {
-    --contact-cut: clamp(32px, 6vw, 88px);
     --contact-gutter: 9rem;
     position: relative;
     height: auto;
@@ -88,7 +87,7 @@ const CSS = `
     inset: 0;
     z-index: -1;
     background: #e2dfd8;
-    clip-path: polygon(0 0, calc(100% - var(--contact-cut)) 0, 100% var(--contact-cut), 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - var(--section-cut)) 0, 100% var(--section-cut), 100% 100%, 0 100%);
     pointer-events: none;
   }
 

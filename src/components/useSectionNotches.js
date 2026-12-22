@@ -1,54 +1,28 @@
 import { useLayoutEffect } from "react";
 
-// Blend the original responsive corner size with the receiving divider's
-// depth. One length for both axes preserves the 45-degree angle.
+// Both desktop corners use the original Contact heading and divider proportions.
 export default function useSectionNotches() {
   useLayoutEffect(() => {
-    const transitions = [
-      { owner: "#contact", section: "#contact", divider: ".contact-divider", variable: "--contact-cut" },
-    ].map(config => ({
-      ...config,
-      owner: document.querySelector(config.owner),
-      section: document.querySelector(config.section),
-      divider: document.querySelector(config.divider),
-    }));
+    const home = document.querySelector(".portfolio-home");
+    const divider = home.querySelector(".contact-divider");
+    const contact = home.querySelector("#contact");
 
-    let disposed = false;
-    const horizontalDividers = Array.from(document.querySelectorAll(".experience-divider, .contact-divider"));
     function measure() {
-      if (disposed) return;
-      // Fractional heading heights can put an otherwise identical 1px rule
-      // between device pixels, spreading its color across two faint rows.
+      // Align the Contact hairline to a device pixel even at fractional heading sizes.
       const ratio = window.devicePixelRatio || 1;
-      horizontalDividers.forEach(divider => {
-        const previousOffset = parseFloat(divider.style.getPropertyValue("--divider-pixel-offset")) || 0;
-        const top = divider.getBoundingClientRect().top - previousOffset;
-        const offset = Math.round(top * ratio) / ratio - top;
-        divider.style.setProperty("--divider-pixel-offset", `${offset}px`);
-      });
-      transitions.forEach(({ owner, section, divider, variable }) => {
-        if (!owner || !section || !divider) return;
-        const depth = divider.getBoundingClientRect().bottom - section.getBoundingClientRect().top;
-        const originalSize = Math.min(88, Math.max(32, window.innerWidth * 0.06));
-        const size = (originalSize + Math.max(0, depth)) / 2;
-        owner.style.setProperty(variable, `${size}px`);
-      });
+      const offset = parseFloat(divider.style.getPropertyValue("--divider-pixel-offset")) || 0;
+      const top = divider.getBoundingClientRect().top - offset;
+      divider.style.setProperty("--divider-pixel-offset", Math.round(top * ratio) / ratio - top + "px");
+
+      const depth = divider.getBoundingClientRect().bottom - contact.getBoundingClientRect().top;
+      const base = Math.min(88, Math.max(32, window.innerWidth * 0.06));
+      home.style.setProperty("--section-cut", Math.round((base + depth) / 2) + "px");
     }
 
     const observer = new ResizeObserver(measure);
-    transitions.forEach(({ section, divider }) => {
-      if (section) observer.observe(section);
-      if (divider) observer.observe(divider);
-    });
-    window.addEventListener("resize", measure);
-    document.fonts.ready.then(measure);
+    observer.observe(contact);
+    observer.observe(divider);
     measure();
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-      transitions.forEach(({ owner, variable }) => owner?.style.removeProperty(variable));
-      horizontalDividers.forEach(divider => divider.style.removeProperty("--divider-pixel-offset"));
-    };
+    return () => observer.disconnect();
   }, []);
 }

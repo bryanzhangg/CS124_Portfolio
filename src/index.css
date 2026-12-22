@@ -10,7 +10,6 @@
   --section-divider-light: #24242437;
 }
 
-.experience-divider,
 .contact-divider {
   display: block;
   flex-shrink: 0;
@@ -29,7 +28,6 @@ body {
 }
 
 .about-heading,
-#experience-title,
 .projects-label,
 .skills-label,
 .contact-label {
