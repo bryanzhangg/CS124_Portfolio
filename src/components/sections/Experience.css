@@ -397,100 +397,14 @@
     line-height: 1.23;
   }
 }
-@media (max-width: 800px), (max-aspect-ratio: 10/11) {
-  .experience-stage {
-    --record-height: min(calc(var(--stage-height) - 10svh - clamp(32px, 9.6vw, 72px)), 66vw);
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 2.6svh;
-  }
-  .experience-records {
-    --index-size: 28px;
-    width: calc(100% - 2 * var(--gutter));
-    flex: none;
-  }
-  .experience-card {
-    padding-inline: 1.5vw;
-    gap: 1.5vw;
-  }
-  .experience-label {
-    gap: 5px;
-  }
-  .experience-organization {
-    font-size: clamp(13px, 2vw, 20px);
-  }
-  .experience-role {
-    font-size: clamp(12px, 1.6vw, 16px);
-  }
-}
-@media (max-width: 640px) and (orientation: portrait), (max-aspect-ratio: 2/3) {
-  .experience-records {
-    --row-height: clamp(47px, min(15vw, 7svh), 78px);
-    --index-size: clamp(22px, 6.65vw, 34px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    min-height: 0;
-  }
-  .experience-records::before,
-  .experience-records::after {
-    content: none;
-  }
-  .experience-card {
-    flex: 0 0 var(--row-height);
-    padding: 0 2vw;
-    gap: 2vw;
-  }
-  .experience-label {
-    gap: 3px;
-  }
-  .experience-index {
-    font-size: clamp(11px, 2.95vw, 14px);
-  }
-  .experience-card[aria-expanded="false"] {
-    box-shadow: inset -1px 0 var(--rule);
-  }
-  .experience-card[aria-expanded="true"]::after {
-    inset: 0 0 -1px;
-    clip-path: inset(-18px -18px 0);
-  }
-  .experience-organization {
-    font-size: clamp(12px, 3.4vw, 20px);
-  }
-  .experience-role {
-    font-size: clamp(11px, 2.95vw, 16px);
-  }
-  .experience-sheet {
-    flex: 0 1 calc((100vw - 2 * var(--gutter)) * 22 / 17);
-    border-left: 1px solid var(--rule);
-    box-shadow: 0 5px 9px #35312515;
-  }
-}
-@media (max-width: 355px) {
-  .experience-role {
-    font-size: 10.5px;
-    letter-spacing: -0.015em;
-  }
-}
-@media (max-height: 610px) and (orientation: portrait) {
-  .experience-stage {
-    padding-block: 1.5svh;
-  }
-  .experience-stage .title-rail {
-    margin-bottom: 1.5svh;
-  }
-  .experience-records {
-    --row-height: 44px;
-  }
-}
-@media (max-height: 530px) and (orientation: landscape) {
+@media (max-height: 530px) and (width > 800px) {
   .experience-stage {
     --record-height: calc(var(--stage-height) - 7svh);
   }
   .experience-records {
     grid-template-columns: minmax(0, 1fr) min(55%, clamp(300px, 50%, 420px));
     --index-size: 23px;
+    margin-right: 3.7vw;
   }
   .experience-card {
     padding-inline: 1.25vw;
@@ -509,20 +423,7 @@
     font-size: clamp(11px, 1.5vw, 14px);
   }
 }
-@media (max-height: 530px) and (width > 800px) {
-  .experience-records {
-    margin-right: 3.7vw;
-  }
-}
-@media (max-height: 530px) and (max-width: 800px) and (orientation: landscape) {
-  .experience-stage {
-    --record-height: calc(var(--stage-height) - 8svh - 30px);
-  }
-  .experience-records {
-    margin-top: 2svh;
-  }
-}
-@media (max-height: 355px) and (orientation: landscape) {
+@media (max-height: 355px) and (width > 800px) {
   .experience-stage {
     --record-height: calc(var(--stage-height) - 43px);
     padding-block: 0;
@@ -543,6 +444,223 @@
   .experience-role {
     font-size: 10.5px;
     line-height: 1.2;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 10/11) {
+  #experience {
+    --stage-height: calc(100dvh - var(--nav-height));
+  }
+  .experience-stage {
+    flex-direction: column;
+    padding-block: clamp(12px, 3svh, 48px);
+  }
+  .experience-records {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: calc(100% - 2 * var(--gutter));
+    height: auto;
+    border: 1px solid var(--rule);
+    box-shadow: 0 5px 9px #35312515;
+  }
+  .experience-records::before,
+  .experience-records::after {
+    content: none;
+  }
+  .experience-tabs {
+    position: relative;
+    display: flex;
+    flex: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: var(--paper) var(--grain);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade-left, 0px),
+      black calc(100% - var(--fade-right, 0px)),
+      transparent
+    );
+  }
+  .experience-tabs[data-left] {
+    --fade-left: 25px;
+  }
+  .experience-tabs[data-right] {
+    --fade-right: 25px;
+  }
+  .experience-tab {
+    /* Four tabs fill the row. With more, leave the next logo partly visible. */
+    flex: 1 0 22%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: clamp(48px, min(14.5vw, 7.5svh), 80px);
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--title-background);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .experience-tab + .experience-tab {
+    border-left: 1px solid var(--rule);
+  }
+  .experience-tab[aria-selected="true"] {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+  .experience-tab.bracket-button::before {
+    inset: 7px;
+    opacity: 0;
+  }
+  .experience-tab[aria-selected="true"]::before {
+    opacity: 1;
+    transform: none;
+  }
+  .experience-tab:focus-visible,
+  .sheet-content:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+  }
+  .experience-tab img {
+    width: 60%;
+    height: 57%;
+    object-fit: contain;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.72;
+    filter: grayscale(1);
+  }
+  .experience-tab img[src$="LRI_transparent.avif"] {
+    transform: scale(1.25);
+  }
+  .experience-tab:is([aria-selected="true"], :focus-visible) img {
+    opacity: 1;
+    filter: none;
+  }
+  .experience-sheet {
+    flex: 1;
+    container-type: inline-size;
+  }
+  .sheet-content {
+    padding: clamp(15px, 6cqw, 40px);
+  }
+  .experience-organization {
+    margin: 0;
+    font-size: clamp(16px, 5.5cqw, 28px);
+    line-height: 1.24;
+  }
+  .experience-role {
+    margin: 7px 0 0;
+    font-size: clamp(14px, 3cqw, 19px);
+    text-wrap: pretty;
+  }
+  .sheet-meta {
+    flex-wrap: wrap;
+    margin-top: clamp(13px, 2svh, 24px);
+    padding-bottom: clamp(10px, 1.6svh, 18px);
+    font-size: clamp(10px, 3.05cqw, 16px);
+  }
+  .sheet-meta span:last-child {
+    margin-left: auto;
+  }
+  .sheet-description {
+    margin-block: clamp(14px, 2svh, 26px);
+    font-size: clamp(15px, 3.25cqw, 20px);
+    line-height: 1.48;
+  }
+  .sheet-description li {
+    padding-left: 1em;
+  }
+  .sheet-description li + li {
+    margin-top: 0.7em;
+  }
+  .sheet-tools {
+    padding-top: 1em;
+    margin-bottom: 1.2em;
+    border-top: 1px solid var(--rule);
+    font-size: clamp(12px, 2.8cqw, 16px);
+    text-wrap: balance;
+  }
+  .sheet-tools strong {
+    margin-bottom: 0.25em;
+  }
+  .sheet-footer {
+    padding-top: 1em;
+    font-size: clamp(10px, 3cqw, 14px);
+  }
+}
+@media (max-width: 800px) and (max-height: 800px) {
+  .experience-stage {
+    padding-block: 1.75svh;
+  }
+  .experience-stage .title-rail {
+    margin-bottom: 1.75svh;
+  }
+  .sheet-content {
+    padding: clamp(12px, 2.1svh, 17px) 5cqw;
+  }
+  .experience-organization {
+    font-size: clamp(16px, 5.5cqw, 21px);
+  }
+  .experience-role {
+    font-size: 14px;
+  }
+  .sheet-meta {
+    margin-top: 10px;
+    padding-bottom: 8px;
+    font-size: clamp(10px, 3.05cqw, 12px);
+  }
+  .sheet-description {
+    margin-block: 12px;
+    font-size: clamp(14px, 2svh, 15px);
+    line-height: 1.4;
+  }
+  .sheet-description li + li {
+    margin-top: 0.5em;
+  }
+  .sheet-tools {
+    font-size: 11px;
+    padding-top: 0.75em;
+    margin-bottom: 0.75em;
+  }
+  .sheet-tools strong {
+    display: inline;
+    margin-right: 0.9em;
+  }
+  .sheet-footer {
+    padding-top: 0.75em;
+  }
+}
+@media (max-width: 800px) and (max-height: 650px) {
+  .sheet-content {
+    padding: 10px 4cqw;
+  }
+  .experience-role {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .sheet-meta {
+    margin-top: 7px;
+    padding-bottom: 6px;
+  }
+  .sheet-description {
+    margin-block: 8px;
+    font-size: 13px;
+    line-height: 1.33;
+  }
+  .sheet-description li + li {
+    margin-top: 0.4em;
+  }
+  .sheet-tools {
+    padding-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+  .sheet-footer {
+    padding-top: 0.5em;
   }
 }
 @media (prefers-reduced-motion: reduce) {

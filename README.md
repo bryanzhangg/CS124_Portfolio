@@ -26,7 +26,10 @@ Experience uses the order in `src/data/experience.js`. Each role gets an equal
 share of the pinned scroll distance. The rows, page numbers and scroll length
 all follow the number of displayed entries. Adjust `--role-distance` in
 `src/components/sections/Experience.css` to change the pace. The full-height
-desktop sheet shares Contact’s top-right cut. Mobile sheets have square corners.
+desktop sheet shares Contact’s top-right cut. When the title switches to
+horizontal, employer logos become tabs above the sheet. Four fit across the
+row. Additional tabs scroll horizontally, and the selected logo stays in
+view as the reader scrolls through the roles.
 
 ## Project pages
 
