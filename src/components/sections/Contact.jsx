@@ -110,30 +110,19 @@ const CSS = `
   }
 
   .contact-tile {
-    position: relative;
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
     padding: 1rem;
+    color: #191919;
     text-decoration: none;
   }
 
-  /* Bracket corners */
-  .ct-br {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-style: solid;
-    border-color: #505050;
-    transition: border-color 0.25s ease;
+  /* Keep the shared brackets aligned with the gutters at their resting scale. */
+  .contact-tile::before {
+    inset: 4% 2%;
   }
-  .ct-br-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
-  .ct-br-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
-  .ct-br-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
-  .ct-br-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
-
-  .contact-tile:hover .ct-br { border-color: #888; }
 
   /* Tile text */
   .contact-tile-label {
@@ -152,12 +141,18 @@ const CSS = `
     color: #191919;
     overflow-wrap: anywhere;
     text-transform: uppercase;
-    transition: color 0.2s ease;
   }
 
-  .contact-tile:hover .contact-tile-label { color: #555; }
-  .contact-tile:hover .contact-tile-value { color: #514d46; }
-  .contact-tile:focus-visible { outline: 2px solid #514d46; outline-offset: 4px; }
+  .contact-tile:is(:hover, :focus-visible) { color: var(--accent); }
+  .contact-tile:is(:hover, :focus-visible) .contact-tile-value {
+    /* Keep the text legible on the light Contact background. */
+    color: color-mix(in srgb, var(--accent) 45%, black);
+  }
+  .contact-tile:focus-visible { outline-color: #514d46; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-tile, .contact-tile-value { transition: color 0.2s; }
+  }
 
   @media (max-width: 1024px) {
     .contact-tiles { gap: 1rem; }
@@ -442,11 +437,7 @@ export default function Contact() {
               <div className="contact-tiles-wrapper">
                 <div className="contact-tiles">
                   {TILES.map(({ label, value, href }) => (
-                    <a key={label} className="contact-tile" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                      <span className="ct-br ct-br-tl" />
-                      <span className="ct-br ct-br-tr" />
-                      <span className="ct-br ct-br-bl" />
-                      <span className="ct-br ct-br-br" />
+                    <a key={label} className="contact-tile bracket-button" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
                       <span className="contact-tile-label">{label}</span>
                       <span className="contact-tile-value">{value}</span>
                     </a>
